@@ -1,0 +1,109 @@
+name: churnguard-release
+
+services:
+  mongodb:
+    restart: unless-stopped
+    stop_grace_period: 60s
+    image: mongo:8.0
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_INITDB_ROOT_USERNAME:?Set MONGO_INITDB_ROOT_USERNAME}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_INITDB_ROOT_PASSWORD:?Set MONGO_INITDB_ROOT_PASSWORD}
+      MONGO_INITDB_DATABASE: ${MONGO_INITDB_DATABASE:?Set MONGO_INITDB_DATABASE}
+      MONGO_USER: ${MONGO_USER:?Set MONGO_USER}
+      MONGO_PASSWORD: ${MONGO_PASSWORD:?Set MONGO_PASSWORD}
+    volumes:
+      - mongodb_data:/data/db
+      - mongodb_config:/data/configdb
+      - ./init-mongo.js:/docker-entrypoint-initdb.d/init-mongo.js:ro
+    healthcheck:
+      test:
+        - CMD
+        - mongosh
+        - --quiet
+        - --host
+        - mongodb
+        - --eval
+        - >-
+          const d = db.getSiblingDB("churnguard");
+          d.auth(process.env.MONGO_USER, process.env.MONGO_PASSWORD);
+          const names = d.getCollectionNames();
+          quit(["predictions", "qa_history", "agent_history",
+          "retention_reports"].every(n => names.includes(n)) ? 0 : 1);
+      interval: 10s
+      timeout: 8s
+      retries: 10
+      start_period: 40s
+
+  backend:
+    restart: unless-stopped
+    stop_grace_period: 60s
+    image: ${DOCKERHUB_USERNAME:?Set Docker Hub username}/churnguard-backend:1.0.0
+    environment:
+      MONGO_HOST: mongodb
+      LLM_PROVIDER: ${LLM_PROVIDER:?Set LLM_PROVIDER}
+      GROQ_API_KEY: ${GROQ_API_KEY:?Set GROQ_API_KEY}
+      GROQ_MODEL: ${GROQ_MODEL:?Set GROQ_MODEL}
+      GROQ_FALLBACK_MODEL: ${GROQ_FALLBACK_MODEL:?Set GROQ_FALLBACK_MODEL}
+      LLM_TEMPERATURE: ${LLM_TEMPERATURE:?Set LLM_TEMPERATURE}
+      LLM_MAX_TOKENS: ${LLM_MAX_TOKENS:?Set LLM_MAX_TOKENS}
+      LLM_TIMEOUT_SECONDS: ${LLM_TIMEOUT_SECONDS:?Set LLM_TIMEOUT_SECONDS}
+      RAG_TOP_K: ${RAG_TOP_K:?Set RAG_TOP_K}
+      RAG_LOW_CONFIDENCE_THRESHOLD: ${RAG_LOW_CONFIDENCE_THRESHOLD:?Set RAG_LOW_CONFIDENCE_THRESHOLD}
+      RAG_HIGH_CONFIDENCE_THRESHOLD: ${RAG_HIGH_CONFIDENCE_THRESHOLD:?Set RAG_HIGH_CONFIDENCE_THRESHOLD}
+      MONGO_DB: ${MONGO_DB:?Set MONGO_DB}
+      MONGO_USER: ${MONGO_USER:?Set MONGO_USER}
+      MONGO_PASSWORD: ${MONGO_PASSWORD:?Set MONGO_PASSWORD}
+      HISTORY_API_KEY: ${HISTORY_API_KEY:?Set HISTORY_API_KEY}
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - retention_data:/app/reports/retention
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - >-
+          import urllib.request,json;
+          d=json.load(urllib.request.urlopen(
+          'http://127.0.0.1:8000/health',timeout=6));
+          assert all(d.get(k) for k in
+          ('model_loaded','database_ready','rag_ready'))
+      interval: 10s
+      timeout: 10s
+      retries: 10
+      start_period: 90s
+
+  frontend:
+    restart: unless-stopped
+    stop_grace_period: 60s
+    image: ${DOCKERHUB_USERNAME:?Set Docker Hub username}/churnguard-frontend:1.0.0
+    environment:
+      API_BASE_URL: http://backend:8000
+      HISTORY_API_KEY: ${HISTORY_API_KEY:?Set HISTORY_API_KEY}
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8501:8501"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - >-
+          import urllib.request;
+          urllib.request.urlopen(
+          'http://127.0.0.1:8501/_stcore/health',timeout=5)
+      interval: 10s
+      timeout: 8s
+      retries: 8
+      start_period: 30s
+
+volumes:
+  mongodb_data:
+  mongodb_config:
+  retention_data:

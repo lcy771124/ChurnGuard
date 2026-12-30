@@ -1,0 +1,14 @@
+FROM python:3.13-slim-bookworm
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 && rm -rf /var/lib/apt/lists/*
+WORKDIR /app
+COPY requirements.txt /opt/churnguard/backend-requirements.txt
+RUN --mount=type=cache,target=/root/.cache/pip python -m pip install --disable-pip-version-check --timeout 120 --retries 4 --only-binary=:all: -r /opt/churnguard/backend-requirements.txt
+RUN python -m pip check && python -c "import fastapi, uvicorn, fastembed, qdrant_client, sklearn, xgboost, pymongo, pandas, numpy, scipy, joblib, httpx, dotenv, onnxruntime"
+RUN useradd -m -u 10001 appuser
+COPY --chown=appuser:appuser app/ /app/
+RUN mkdir -p /app/reports/retention && chown -R appuser /app/reports
+USER appuser
+RUN python -c "from backend.app.main import app; from backend.app.services.prediction_service import PredictionService; p=PredictionService(); p.load_model(); assert p.is_loaded"
+EXPOSE 8000
+CMD ["python","-m","uvicorn","backend.app.main:app","--host","0.0.0.0","--port","8000"]

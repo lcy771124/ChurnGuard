@@ -1,0 +1,22 @@
+{
+    "project_name": "ChurnGuard",
+    "model_version": "1.0.0",
+    "hash_algorithm": "SHA-256",
+    "artefacts": [
+        {
+            "filename": "churn_model.joblib",
+            "size_bytes": 69256,
+            "sha256": "1f60c9d0b379c6efeffd05d8f70f6d6278926948c7998d1baab07f78d2bd79f6"
+        },
+        {
+            "filename": "model_metadata.json",
+            "size_bytes": 2106,
+            "sha256": "890584d6fa182b229a306e68ab5094afce0b9b5845becd250b97af99d4c7519e"
+        },
+        {
+            "filename": "feature_schema.json",
+            "size_bytes": 9634,
+            "sha256": "62784452b4bcddd87082598e07c5a094f85453661a744db77c2c55a3c07dccba"
+        }
+    ]
+}

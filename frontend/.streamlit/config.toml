@@ -1,0 +1,7 @@
+[theme]
+base="light"
+primaryColor="#07877D"
+[server]
+address="127.0.0.1"
+[browser]
+gatherUsageStats=false

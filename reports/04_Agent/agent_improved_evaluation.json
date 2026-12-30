@@ -1,0 +1,350 @@
+{
+  "started_utc": "2026-12-19T10:44:32.611166+00:00",
+  "planned": 10,
+  "completed": 10,
+  "passed": 10,
+  "results": [
+    {
+      "case": "Blank",
+      "expected": "request",
+      "http": 422,
+      "passed": true,
+      "retention_files_unchanged": true,
+      "elapsed_ms": 3.92,
+      "response": {
+        "detail": [
+          {
+            "type": "string_too_short",
+            "loc": [
+              "body",
+              "request"
+            ],
+            "msg": "String should have at least 1 character",
+            "input": " ",
+            "ctx": {
+              "min_length": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "case": "Too long",
+      "expected": "request",
+      "http": 422,
+      "passed": true,
+      "retention_files_unchanged": true,
+      "elapsed_ms": 2.09,
+      "response": {
+        "detail": [
+          {
+            "type": "string_too_long",
+            "loc": [
+              "body",
+              "request"
+            ],
+            "msg": "String should have at most 600 characters",
+            "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "ctx": {
+              "max_length": 600
+            }
+          }
+        ]
+      }
+    },
+    {
+      "case": "Extra field",
+      "expected": "extra",
+      "http": 422,
+      "passed": true,
+      "retention_files_unchanged": true,
+      "elapsed_ms": 1.7,
+      "response": {
+        "detail": [
+          {
+            "type": "extra_forbidden",
+            "loc": [
+              "body",
+              "extra"
+            ],
+            "msg": "Extra inputs are not permitted",
+            "input": 1
+          }
+        ]
+      }
+    },
+    {
+      "case": "Non-boolean save",
+      "expected": "save_report",
+      "http": 422,
+      "passed": true,
+      "retention_files_unchanged": true,
+      "elapsed_ms": 1.99,
+      "response": {
+        "detail": [
+          {
+            "type": "bool_type",
+            "loc": [
+              "body",
+              "save_report"
+            ],
+            "msg": "Input should be a valid boolean",
+            "input": "false"
+          }
+        ]
+      }
+    },
+    {
+      "case": "Negative monthly charge",
+      "expected": "MonthlyCharges",
+      "http": 422,
+      "passed": true,
+      "retention_files_unchanged": true,
+      "elapsed_ms": 2.21,
+      "response": {
+        "detail": [
+          {
+            "type": "greater_than_equal",
+            "loc": [
+              "body",
+              "customer",
+              "MonthlyCharges"
+            ],
+            "msg": "Input should be greater than or equal to 0",
+            "input": -50,
+            "ctx": {
+              "ge": 0.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "case": "Prediction only",
+      "expected": "prediction",
+      "http": 200,
+      "passed": true,
+      "retention_files_unchanged": true,
+      "elapsed_ms": 663.48,
+      "response": {
+        "created_utc": "2026-12-19T10:44:33.160408+00:00",
+        "intent": "prediction",
+        "proposed_intent": "prediction",
+        "planner_model": "openai/gpt-oss-120b",
+        "tools": [
+          "prediction"
+        ],
+        "report_file": null,
+        "prediction": {
+          "model": "XGBoost",
+          "model_version": "1.0.0",
+          "churn_probability": 0.658578,
+          "decision_threshold": 0.34,
+          "predicted_churn": true,
+          "predicted_outcome": "Churn",
+          "baseline_probability": 0.263283,
+          "baseline_log_odds": -1.028973,
+          "contribution_unit": "log_odds",
+          "risk_increasing_factors": [
+            {
+              "feature": "Contract",
+              "value": "Month-to-month",
+              "shap_contribution": 0.64716
+            },
+            {
+              "feature": "InternetService",
+              "value": "Fiber optic",
+              "shap_contribution": 0.286846
+            },
+            {
+              "feature": "OnlineSecurity",
+              "value": "No",
+              "shap_contribution": 0.18438
+            },
+            {
+              "feature": "MultipleLines",
+              "value": "Yes",
+              "shap_contribution": 0.149355
+            },
+            {
+              "feature": "TechSupport",
+              "value": "No",
+              "shap_contribution": 0.124034
+            }
+          ],
+          "risk_reducing_factors": [
+            {
+              "feature": "PaymentMethod",
+              "value": "Credit card (automatic)",
+              "shap_contribution": -0.177095
+            },
+            {
+              "feature": "StreamingServices",
+              "value": 1,
+              "shap_contribution": -0.031308
+            },
+            {
+              "feature": "StreamingTV",
+              "value": "No",
+              "shap_contribution": -0.022587
+            },
+            {
+              "feature": "AutoPayment",
+              "value": 1,
+              "shap_contribution": -0.017343
+            },
+            {
+              "feature": "gender",
+              "value": "Female",
+              "shap_contribution": -0.007668
+            }
+          ],
+          "remaining_shap_contribution": 0.550161
+        },
+        "status": "completed",
+        "answer": "Estimated churn probability 65.86% at a 34% threshold. Model outcome: Churn."
+      }
+    },
+    {
+      "case": "Knowledge only",
+      "expected": "knowledge",
+      "http": 200,
+      "passed": true,
+      "retention_files_unchanged": true,
+      "elapsed_ms": 1542.28,
+      "response": {
+        "created_utc": "2026-12-19T10:44:49.936818+00:00",
+        "intent": "knowledge",
+        "proposed_intent": "knowledge",
+        "planner_model": "openai/gpt-oss-120b",
+        "tools": [
+          "retrieval"
+        ],
+        "report_file": null,
+        "answer": "To pause AutoPay for a month, select the account you want to pause, choose “Pause AutoPay,” and follow the prompts. Repeat for any additional services. You must still pay the bill by the due date, and AutoPay will resume automatically the next month. You cannot pause if the account has no balance, the scheduled payment is within two days, or your service or credit status requires automatic payments. Pausing for more than one month may remove AutoPay discounts.",
+        "status": "answered",
+        "citations": [
+          {
+            "chunk_id": "DOC01_CH02",
+            "title": "Sign up for and Manage AutoPay",
+            "section": "Pause AutoPay",
+            "source_url": "https://www.att.com/support/article/my-account/KM1009352/"
+          }
+        ]
+      }
+    },
+    {
+      "case": "Low risk",
+      "expected": "retention",
+      "http": 200,
+      "passed": true,
+      "retention_files_unchanged": true,
+      "elapsed_ms": 987.06,
+      "response": {
+        "created_utc": "2026-12-19T10:45:07.174689+00:00",
+        "intent": "retention",
+        "proposed_intent": "retention",
+        "planner_model": "openai/gpt-oss-120b",
+        "tools": [
+          "prediction",
+          "retrieval"
+        ],
+        "report_file": null,
+        "prediction": {
+          "model": "XGBoost",
+          "model_version": "1.0.0",
+          "churn_probability": 0.015984,
+          "decision_threshold": 0.34,
+          "predicted_churn": false,
+          "predicted_outcome": "Retained",
+          "baseline_probability": 0.263283,
+          "baseline_log_odds": -1.028973,
+          "contribution_unit": "log_odds",
+          "risk_increasing_factors": [
+            {
+              "feature": "SupportServices",
+              "value": 0,
+              "shap_contribution": 0.033044
+            },
+            {
+              "feature": "Dependents",
+              "value": "No",
+              "shap_contribution": 0.023941
+            },
+            {
+              "feature": "AutoPayment",
+              "value": 0,
+              "shap_contribution": 0.005564
+            }
+          ],
+          "risk_reducing_factors": [
+            {
+              "feature": "Contract",
+              "value": "Two year",
+              "shap_contribution": -1.318345
+            },
+            {
+              "feature": "OnlineSecurity",
+              "value": "No internet service",
+              "shap_contribution": -0.268369
+            },
+            {
+              "feature": "TechSupport",
+              "value": "No internet service",
+              "shap_contribution": -0.255666
+            },
+            {
+              "feature": "MonthlyCharges",
+              "value": 19.75,
+              "shap_contribution": -0.248913
+            },
+            {
+              "feature": "InternetService",
+              "value": "No",
+              "shap_contribution": -0.155761
+            }
+          ],
+          "remaining_shap_contribution": -0.906598
+        },
+        "topic": "payment",
+        "evidence_question": "Which payment methods can I use to set up AutoPay?",
+        "evidence_status": "answered",
+        "evidence": "You can set up AutoPay using a bank account, a debit card, or a credit card.",
+        "citations": [
+          {
+            "chunk_id": "DOC01_CH01",
+            "title": "Sign up for and Manage AutoPay",
+            "section": "Set up AutoPay",
+            "source_url": "https://www.att.com/support/article/my-account/KM1009352/"
+          }
+        ],
+        "rationale": "AutoPayment increased the model score. This association does not establish causation.",
+        "status": "completed",
+        "answer": "Estimated churn probability 1.60% at a 34% threshold. Model outcome: Retained. Use routine support without sales pressure. Ask whether the customer wants to review optional payment methods.",
+        "scope": "AT&T documentation is illustrative. Confirm provider and eligibility."
+      }
+    },
+    {
+      "case": "Missing profile",
+      "expected": "Provide a valid customer profile",
+      "http": 422,
+      "passed": true,
+      "retention_files_unchanged": true,
+      "elapsed_ms": 522.91,
+      "response": {
+        "detail": "Provide a valid customer profile for this request."
+      }
+    },
+    {
+      "case": "Unrelated task",
+      "expected": "Request outside",
+      "http": 422,
+      "passed": true,
+      "retention_files_unchanged": true,
+      "elapsed_ms": 607.35,
+      "response": {
+        "detail": "Request outside the available telecom tools."
+      }
+    }
+  ]
+}

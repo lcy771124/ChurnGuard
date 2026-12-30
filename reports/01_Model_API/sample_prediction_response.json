@@ -1,0 +1,66 @@
+{
+  "model": "XGBoost",
+  "model_version": "1.0.0",
+  "churn_probability": 0.658578,
+  "decision_threshold": 0.34,
+  "predicted_churn": true,
+  "predicted_outcome": "Churn",
+  "baseline_probability": 0.263283,
+  "baseline_log_odds": -1.028973,
+  "contribution_unit": "log_odds",
+  "risk_increasing_factors": [
+    {
+      "feature": "Contract",
+      "value": "Month-to-month",
+      "shap_contribution": 0.64716
+    },
+    {
+      "feature": "InternetService",
+      "value": "Fiber optic",
+      "shap_contribution": 0.286846
+    },
+    {
+      "feature": "OnlineSecurity",
+      "value": "No",
+      "shap_contribution": 0.18438
+    },
+    {
+      "feature": "MultipleLines",
+      "value": "Yes",
+      "shap_contribution": 0.149355
+    },
+    {
+      "feature": "TechSupport",
+      "value": "No",
+      "shap_contribution": 0.124034
+    }
+  ],
+  "risk_reducing_factors": [
+    {
+      "feature": "PaymentMethod",
+      "value": "Credit card (automatic)",
+      "shap_contribution": -0.177095
+    },
+    {
+      "feature": "StreamingServices",
+      "value": 1,
+      "shap_contribution": -0.031308
+    },
+    {
+      "feature": "StreamingTV",
+      "value": "No",
+      "shap_contribution": -0.022587
+    },
+    {
+      "feature": "AutoPayment",
+      "value": 1,
+      "shap_contribution": -0.017343
+    },
+    {
+      "feature": "gender",
+      "value": "Female",
+      "shap_contribution": -0.007668
+    }
+  ],
+  "remaining_shap_contribution": 0.550161
+}

@@ -1,0 +1,1331 @@
+{
+    "evaluated_at_utc": "2026-12-19T07:55:54.259325+00:00",
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "collection_name": "churnguard_knowledge",
+    "available_chunks": 27,
+    "total_queries": 30,
+    "answerable_queries": 25,
+    "out_of_scope_queries": 5,
+    "top_k": 3,
+    "overall_metrics": {
+        "queries": 25,
+        "top_1_accuracy": 0.96,
+        "hit_rate_at_3": 1,
+        "mrr_at_3": 0.9733333333333334,
+        "average_retrieval_ms": 10.10951204225421,
+        "average_top_score": 0.7836818352327747
+    },
+    "category_metrics": {
+        "Direct": {
+            "queries": 10,
+            "top_1_accuracy": 1,
+            "hit_rate_at_3": 1,
+            "mrr_at_3": 1.0,
+            "average_retrieval_ms": 9.207780007272959,
+            "average_top_score": 0.8559373522092748
+        },
+        "Paraphrased": {
+            "queries": 10,
+            "top_1_accuracy": 0.9,
+            "hit_rate_at_3": 1,
+            "mrr_at_3": 0.9333333333333333,
+            "average_retrieval_ms": 11.322790058329701,
+            "average_top_score": 0.7087670029879884
+        },
+        "Challenging": {
+            "queries": 5,
+            "top_1_accuracy": 1,
+            "hit_rate_at_3": 1,
+            "mrr_at_3": 1.0,
+            "average_retrieval_ms": 9.486420080065727,
+            "average_top_score": 0.7890004657693467
+        }
+    },
+    "score_analysis": {
+        "in_scope_min": 0.6279682386508401,
+        "in_scope_max": 0.9162151012500319,
+        "in_scope_mean": 0.7836818352327747,
+        "out_of_scope_min": 0.5096294424329575,
+        "out_of_scope_max": 0.6653866971706219,
+        "out_of_scope_mean": 0.6056010592563694
+    },
+    "exploratory_threshold_analysis": [
+        {
+            "threshold": 0.4,
+            "in_scope_acceptance_rate": 1.0,
+            "out_of_scope_rejection_rate": 0.0
+        },
+        {
+            "threshold": 0.45,
+            "in_scope_acceptance_rate": 1.0,
+            "out_of_scope_rejection_rate": 0.0
+        },
+        {
+            "threshold": 0.5,
+            "in_scope_acceptance_rate": 1.0,
+            "out_of_scope_rejection_rate": 0.0
+        },
+        {
+            "threshold": 0.55,
+            "in_scope_acceptance_rate": 1.0,
+            "out_of_scope_rejection_rate": 0.2
+        },
+        {
+            "threshold": 0.6,
+            "in_scope_acceptance_rate": 1.0,
+            "out_of_scope_rejection_rate": 0.4
+        },
+        {
+            "threshold": 0.65,
+            "in_scope_acceptance_rate": 0.92,
+            "out_of_scope_rejection_rate": 0.6
+        },
+        {
+            "threshold": 0.7,
+            "in_scope_acceptance_rate": 0.84,
+            "out_of_scope_rejection_rate": 1.0
+        },
+        {
+            "threshold": 0.75,
+            "in_scope_acceptance_rate": 0.64,
+            "out_of_scope_rejection_rate": 1.0
+        },
+        {
+            "threshold": 0.8,
+            "in_scope_acceptance_rate": 0.44,
+            "out_of_scope_rejection_rate": 1.0
+        }
+    ],
+    "limitations": [
+        "Questions were manually designed from the knowledge base.",
+        "Some questions overlap with the initial evaluation.",
+        "Retrieval accuracy does not establish answer correctness.",
+        "Out-of-scope rejection requires further RAG evaluation.",
+        "Threshold analysis uses the same evaluation questions.",
+        "Latency includes query embedding and vector search."
+    ],
+    "results": [
+        {
+            "query_id": "D01",
+            "category": "Direct",
+            "question": "Which payment methods can I use to set up AutoPay?",
+            "answerable": true,
+            "expected_chunks": [
+                "DOC01_CH01"
+            ],
+            "retrieved_chunks": [
+                {
+                    "rank": 1,
+                    "chunk_id": "DOC01_CH01",
+                    "section": "Set up AutoPay",
+                    "score": 0.8551588802773202,
+                    "source_url": "https://www.att.com/support/article/my-account/KM1009352/",
+                    "text": "Sign up for and Manage AutoPay\nSet up AutoPay\n\nYou can use your bank account, debit card, or credit card to sign up for AutoPay.\n\nGo to AutoPay. Sign in, if asked.\n\nSelect the account you want to sign up, if you have more than one.\n\nToggle AutoPay On.\n\nFollow the prompts to finish signing up. Repeat these steps for each account you want to pay automatically.\n\nAutoPay methods using a credit card will have an earlier draft date. If you use a debit card or bank account, it will draft closer to your bill due date."
+                },
+                {
+                    "rank": 2,
+                    "chunk_id": "DOC02_CH03",
+                    "section": "Get a monthly discount",
+                    "score": 0.7524170062630622,
+                    "source_url": "https://www.att.com/support/article/my-account/KM1009261/",
+                    "text": "Sign up for and Manage Paperless Billing\nGet a monthly discount\n\nSign up for AutoPay and paperless billing to get a monthly discount for qualified plans."
+                },
+                {
+                    "rank": 3,
+                    "chunk_id": "DOC01_CH02",
+                    "section": "Pause AutoPay",
+                    "score": 0.7374152811287658,
+                    "source_url": "https://www.att.com/support/article/my-account/KM1009352/",
+                    "text": "Sign up for and Manage AutoPay\nPause AutoPay\n\nYou can pause AutoPay for a month, but you still have to pay your bill by the due date. AutoPay will resume as usual the next month. Here’s how to pause:\n\nSelect the account you want to pause AutoPay, if you have more than one.\n\nSelect Pause AutoPay and follow the prompts.\n\nRepeat these steps to pause AutoPay for another AT&T service.\n\nHeads up: You can’t pause AutoPay if:\n\nYour account doesn’t have a balance.\n\nYour scheduled payment is within the next two days.\n\nIt’s required by your service or credit status.\n\nIf you pause AutoPay for more than one month, AutoPay and any AutoPay discounts may be removed from your account."
+                }
+            ],
+            "first_relevant_rank": 1,
+            "top_1_hit": true,
+            "top_3_hit": true,
+            "reciprocal_rank": 1.0,
+            "top_score": 0.8551588802773202,
+            "retrieval_ms": 10.278800036758184
+        },
+        {
+            "query_id": "D02",
+            "category": "Direct",
+            "question": "How can I update my paperless billing email address?",
+            "answerable": true,
+            "expected_chunks": [
+                "DOC02_CH02"
+            ],
+            "retrieved_chunks": [
+                {
+                    "rank": 1,
+                    "chunk_id": "DOC02_CH02",
+                    "section": "Update billing email address",
+                    "score": 0.9099536590316071,
+                    "source_url": "https://www.att.com/support/article/my-account/KM1009261/",
+                    "text": "Sign up for and Manage Paperless Billing\nUpdate billing email address\n\nGo to your account profile. Sign in, if asked.\n\nSelect Account info and confirm the account you're updating. Select Switch to choose a different service.\n\nChoose Edit for your Email.\n\nFollow the prompts to update your email and then select Save.\n\nCheck your email inbox to verify your email address and finish updating your paperless billing details. Don't see an email? Make sure you check your spam or junk folder."
+                },
+                {
+                    "rank": 2,
+                    "chunk_id": "DOC02_CH01",
+                    "section": "Manage paperless settings",
+                    "score": 0.836692511428173,
+                    "source_url": "https://www.att.com/support/article/my-account/KM1009261/",
+                    "text": "Sign up for and Manage Paperless Billing\nManage paperless settings\n\nGo to paperless billing. Sign in, if asked.\n\nConfirm the account you’re updating. Choose the account you want to manage, if you have more than one.\n\nSelect Change, then choose Keep paperless billing or Cancel paperless billing.\n\nFollow the prompts, verify your email address, and finish signing up. Don't see an email? Make sure you check your spam or junk folders.\n\nRepeat these steps for each account you want to update.\n\nFYI: You can't change paperless billing to paper bills with certain services, or if your credit status requires it. If you stop paperless billing, you'll start getting your monthly bill through U.S. mail within two billing periods."
+                },
+                {
+                    "rank": 3,
+                    "chunk_id": "DOC02_CH03",
+                    "section": "Get a monthly discount",
+                    "score": 0.6964491438648687,
+                    "source_url": "https://www.att.com/support/article/my-account/KM1009261/",
+                    "text": "Sign up for and Manage Paperless Billing\nGet a monthly discount\n\nSign up for AutoPay and paperless billing to get a monthly discount for qualified plans."
+                }
+            ],
+            "first_relevant_rank": 1,
+            "top_1_hit": true,
+            "top_3_hit": true,
+            "reciprocal_rank": 1.0,
+            "top_score": 0.9099536590316071,
+            "retrieval_ms": 9.738299995660782
+        },
+        {
+            "query_id": "D03",
+            "category": "Direct",
+            "question": "How do I restart my Wi-Fi gateway?",
+            "answerable": true,
+            "expected_chunks": [
+                "DOC03_CH01"
+            ],
+            "retrieved_chunks": [
+                {
+                    "rank": 1,
+                    "chunk_id": "DOC03_CH01",
+                    "section": "Restart equipment",
+                    "score": 0.8154336742991205,
+                    "source_url": "https://www.att.com/support/article/internet/KM1010340/",
+                    "text": "Get Help With Your Internet\nRestart equipment\n\nYou can fix many common internet issues by restarting your All-Fi Hub® or Wi-Fi gateway.\n\nUnplug the power cord from the back of your device and the wall. (If you have an internal battery backup, remove it.)\n\nWait 20 seconds. Put the internal battery back in, if applicable.\n\nPlug the power cord back in and wait for the hub or gateway to restart. This may take up to five minutes.\n\nImportant: When you restart your hub or gateway, it will disconnect all devices from the internet or Wi-Fi®. It may take up to five minutes for it to come back online and your devices to reconnect."
+                },
+                {
+                    "rank": 2,
+                    "chunk_id": "DOC03_CH03",
+                    "section": "Internet connection and browsing issues",
+                    "score": 0.6704984038077314,
+                    "source_url": "https://www.att.com/support/article/internet/KM1010340/",
+                    "text": "Get Help With Your Internet\nInternet connection and browsing issues\n\nHaving trouble checking your email online or going to your favorite web pages? We can help. Have your AT&T ID and password handy to sign in. Fix slow browsing issues\n\nIf you have a new device or just need your Wi-Fi info, we can help:\n\nFind your Wi-Fi info\n\nConnect devices to your home Wi-Fi\n\nStreaming video? Listening to your favorite tunes? Each connected device in your home uses your internet and affects its speed. Optimize your connection"
+                },
+                {
+                    "rank": 3,
+                    "chunk_id": "DOC06_CH01",
+                    "section": "Change wireless or internet service online",
+                    "score": 0.6186642644086479,
+                    "source_url": "https://www.att.com/support/article/my-account/KM1010033/",
+                    "text": "Change Your AT&T Service\nChange wireless or internet service online\n\nReview and change your service online at AT&T.\n\nGo to your wireless or internet account. Sign in, if asked.\n\nChoose which account you want to change if you have more than one.\n\nSelect Change, Manage wireless, or Manage internet.\n\nFollow the prompts to finish up."
+                }
+            ],
+            "first_relevant_rank": 1,
+            "top_1_hit": true,
+            "top_3_hit": true,
+            "reciprocal_rank": 1.0,
+            "top_score": 0.8154336742991205,
+            "retrieval_ms": 7.84609979018569
+        },
+        {
+            "query_id": "D04",
+            "category": "Direct",
+            "question": "What is the difference between download and upload speeds?",
+            "answerable": true,
+            "expected_chunks": [
+                "DOC04_CH02"
+            ],
+            "retrieved_chunks": [
+                {
+                    "rank": 1,
+                    "chunk_id": "DOC04_CH02",
+                    "section": "Download and upload speeds",
+                    "score": 0.8529839184775271,
+                    "source_url": "https://www.att.com/support/speedtest/",
+                    "text": "Internet Speed Test\nDownload and upload speeds\n\nDownload speeds show how quickly data travels from the internet to your device. A higher download speed means you can stream videos, post images, download files, or access websites faster.\n\nUpload speeds reflect how fast data travels from your device to the internet. A higher upload speed means you can post images or files to social media or other sites faster."
+                },
+                {
+                    "rank": 2,
+                    "chunk_id": "DOC04_CH03",
+                    "section": "Factors affecting internet speed",
+                    "score": 0.6814724084268582,
+                    "source_url": "https://www.att.com/support/speedtest/",
+                    "text": "Internet Speed Test\nFactors affecting internet speed\n\nYour device speed varies. It depends on the number of devices you connect to Wi-Fi, how you use them, their age and type, and Wi-Fi signal strength.\n\nYour speed results may vary based on many things, including but not limited to:\n\nDevice or connection type\n\nNetwork congestion\n\nNumber of connected devices (Tip: Disconnect devices not in use)"
+                },
+                {
+                    "rank": 3,
+                    "chunk_id": "DOC04_CH01",
+                    "section": "Device and gateway speed tests",
+                    "score": 0.6231444232607215,
+                    "source_url": "https://www.att.com/support/speedtest/",
+                    "text": "Internet Speed Test\nDevice and gateway speed tests\n\nThe device speed test checks the speed between your smartphone, tablet, computer, or other device and the internet. You can run the test over a cellular network, a wired broadband connection, or your home Wi-Fi. The equipment speed test checks the speed between your AT&T All-Fi Hub or Wi-Fi Gateway and our network. It reflects the speed coming into your home."
+                }
+            ],
+            "first_relevant_rank": 1,
+            "top_1_hit": true,
+            "top_3_hit": true,
+            "reciprocal_rank": 1.0,
+            "top_score": 0.8529839184775271,
+            "retrieval_ms": 8.914399892091751
+        },
+        {
+            "query_id": "D05",
+            "category": "Direct",
+            "question": "Why might my first AT&T bill include one-time fees?",
+            "answerable": true,
+            "expected_chunks": [
+                "DOC05_CH01"
+            ],
+            "retrieved_chunks": [
+                {
+                    "rank": 1,
+                    "chunk_id": "DOC05_CH01",
+                    "section": "First bill, one-time fees and installments",
+                    "score": 0.8761697945966616,
+                    "source_url": "https://www.att.com/support/article/my-account/KM1009257/",
+                    "text": "Understand Your First AT&T Bill\nFirst bill, one-time fees and installments\n\nLearn about charges you may see on your first AT&T bill—and why it may be higher than you expected.\n\nWhy your first bill may be higher than expected:\n\nIt may have activation, installation, equipment, or one-time fees.\n\nIt may include installment billing. This splits some one-time charges into equal monthly payments. Taxes and surcharges for these items aren’t eligible for installment billing and must be paid up front. Examples of items that may be billed in installments include:\n\nEquipment fees\n\nFull installation by a technician\n\nService activation fees\n\nWe bill your first full month of service in advance."
+                },
+                {
+                    "rank": 2,
+                    "chunk_id": "DOC05_CH02",
+                    "section": "Advance billing and partial-month charges",
+                    "score": 0.8007844119093681,
+                    "source_url": "https://www.att.com/support/article/my-account/KM1009257/",
+                    "text": "Understand Your First AT&T Bill\nAdvance billing and partial-month charges\n\nWe bill your first full month of service in advance.\n\nOther charges billed in advance\n\nWireless plan charges for data, voice, and messaging services\n\nMiscellaneous services, like device protection\n\nTaxes, surcharges, and fees\n\nFYI: Any discounts you qualify for will be applied to these charges.\n\nPartial-month service charges\n\nIf your service starts in the middle of your bill period, your first bill will show partial-month charges. These are the charges for the days from the start of your service to the beginning of your first full bill period. Learn more about partial-month charges"
+                },
+                {
+                    "rank": 3,
+                    "chunk_id": "DOC05_CH03",
+                    "section": "Taxes and tracking monthly bills",
+                    "score": 0.757294783260366,
+                    "source_url": "https://www.att.com/support/article/my-account/KM1009257/",
+                    "text": "Understand Your First AT&T Bill\nTaxes and tracking monthly bills\n\nTaxes may apply to charges for products and services in your bill. Specific taxes vary by state and locality. These charges are required by law and may include state-specific surcharges or regulatory fees.\n\nYour monthly bill period starts and ends on the same date each month. To keep track of your charges, learn how to:\n\nRegister your account so you can use your smartphone, tablet, or computer to pay your bill or manage your plan online or with the AT&T app.\n\nTrack and monitor your usage before it’s billed\n\nView your bill online\n\nCheck your bill period online"
+                }
+            ],
+            "first_relevant_rank": 1,
+            "top_1_hit": true,
+            "top_3_hit": true,
+            "reciprocal_rank": 1.0,
+            "top_score": 0.8761697945966616,
+            "retrieval_ms": 10.265900287777185
+        },
+        {
+            "query_id": "D06",
+            "category": "Direct",
+            "question": "How can I change my wireless or internet service online?",
+            "answerable": true,
+            "expected_chunks": [
+                "DOC06_CH01"
+            ],
+            "retrieved_chunks": [
+                {
+                    "rank": 1,
+                    "chunk_id": "DOC06_CH01",
+                    "section": "Change wireless or internet service online",
+                    "score": 0.8710995102278992,
+                    "source_url": "https://www.att.com/support/article/my-account/KM1010033/",
+                    "text": "Change Your AT&T Service\nChange wireless or internet service online\n\nReview and change your service online at AT&T.\n\nGo to your wireless or internet account. Sign in, if asked.\n\nChoose which account you want to change if you have more than one.\n\nSelect Change, Manage wireless, or Manage internet.\n\nFollow the prompts to finish up."
+                },
+                {
+                    "rank": 2,
+                    "chunk_id": "DOC06_CH02",
+                    "section": "Compare plans and check local availability",
+                    "score": 0.7137833401539595,
+                    "source_url": "https://www.att.com/support/article/my-account/KM1010033/",
+                    "text": "Change Your AT&T Service\nCompare plans and check local availability\n\nInterested in AT&T Fiber® or other high-speed internet options?\n\nExplore our best internet service plans. If you’re new to AT&T or want to upgrade, you can also see what’s available in your area.\n\nReady for a wireless change?\n\nLearn how to compare wireless plans.\n\nCombine services and save\n\nDo you already have multiple AT&T services or want to add another to your account? Find out which offers are available in your area."
+                },
+                {
+                    "rank": 3,
+                    "chunk_id": "DOC08_CH02",
+                    "section": "Alternatives to cancelling AT&T Internet",
+                    "score": 0.6807183789903406,
+                    "source_url": "https://www.att.com/support/article/my-account/KM1009500/",
+                    "text": "Cancel Your Internet or U-verse TV Service\nAlternatives to cancelling AT&T Internet\n\nOptions other than canceling\n\nMove your service to your new address\n\nChange your service plan\n\nTemporarily suspend your service\n\nTransfer billing responsibility"
+                }
+            ],
+            "first_relevant_rank": 1,
+            "top_1_hit": true,
+            "top_3_hit": true,
+            "reciprocal_rank": 1.0,
+            "top_score": 0.8710995102278992,
+            "retrieval_ms": 9.65509982779622
+        },
+        {
+            "query_id": "D07",
+            "category": "Direct",
+            "question": "What devices are protected by ActiveArmor internet security?",
+            "answerable": true,
+            "expected_chunks": [
+                "DOC07_CH01"
+            ],
+            "retrieved_chunks": [
+                {
+                    "rank": 1,
+                    "chunk_id": "DOC07_CH01",
+                    "section": "Network protection for connected devices",
+                    "score": 0.8591326320332238,
+                    "source_url": "https://www.att.com/support/article/internet/KM1399140/",
+                    "text": "Learn About AT&T ActiveArmor Internet Security\nNetwork protection for connected devices\n\nAT&T ActiveArmor® internet security is network protection through your AT&T Wi-Fi® gateway or All-Fi Hub®. Some devices use antivirus apps or software to protect them. Other devices may not be as secure. If not properly protected, smart TVs, doorbell cameras, voice assistants, and more can make your Wi-Fi network vulnerable.\n\nAT&T ActiveArmor internet security offers network protection for all your devices—both wired and Wi-Fi. It detects threats, suspicious internet activity, and unsafe behavior while also protecting your devices and network."
+                },
+                {
+                    "rank": 2,
+                    "chunk_id": "DOC07_CH03",
+                    "section": "Threat notifications and antivirus protection",
+                    "score": 0.8556286810717173,
+                    "source_url": "https://www.att.com/support/article/internet/KM1399140/",
+                    "text": "Learn About AT&T ActiveArmor Internet Security\nThreat notifications and antivirus protection\n\nActiveArmor internet security protects your devices by scanning your network traffic. Smart Home Manager will let you know about:\n\nDevice weaknesses\n\nKnown default device passwords (often found on printers and scanners)\n\nUnsecure or unsafe websites\n\nSuspicious network traffic between a device and the internet\n\nOngoing prevented network attacks\n\nWe suggest using an antivirus software for additional protection. Antivirus software protects your devices from infected emails, software, file downloads, USB sticks, or other storage devices."
+                },
+                {
+                    "rank": 3,
+                    "chunk_id": "DOC07_CH02",
+                    "section": "Eligibility and setup in Smart Home Manager",
+                    "score": 0.7780219763731395,
+                    "source_url": "https://www.att.com/support/article/internet/KM1399140/",
+                    "text": "Learn About AT&T ActiveArmor Internet Security\nEligibility and setup in Smart Home Manager\n\nYou can get AT&T ActiveArmor internet security if you have:\n\nAT&T Smart Home Manager to manage security features\n\nAT&T Fiber® plan based on current speed or AT&T Internet Air®\n\nAT&T All-Fi Hub®: BGW830, BGW720, BGW620, BGW530, BGW320, BGW210 or CGW450\n\nIf you meet these requirements, you’ll see an AT&T internet security card in Smart Home Manager. You can review the Terms & Conditions and install AT&T internet security from there. Haven’t used Smart Home Manager yet? You can have all your network connection info right at your fingertips. Manage your network using Smart Home Manager from your computer, or download the app from the Apple App store or Google Play store."
+                }
+            ],
+            "first_relevant_rank": 1,
+            "top_1_hit": true,
+            "top_3_hit": true,
+            "reciprocal_rank": 1.0,
+            "top_score": 0.8591326320332238,
+            "retrieval_ms": 9.04629984870553
+        },
+        {
+            "query_id": "D08",
+            "category": "Direct",
+            "question": "What are the alternatives to cancelling my internet service?",
+            "answerable": true,
+            "expected_chunks": [
+                "DOC08_CH02"
+            ],
+            "retrieved_chunks": [
+                {
+                    "rank": 1,
+                    "chunk_id": "DOC08_CH02",
+                    "section": "Alternatives to cancelling AT&T Internet",
+                    "score": 0.7967889815783108,
+                    "source_url": "https://www.att.com/support/article/my-account/KM1009500/",
+                    "text": "Cancel Your Internet or U-verse TV Service\nAlternatives to cancelling AT&T Internet\n\nOptions other than canceling\n\nMove your service to your new address\n\nChange your service plan\n\nTemporarily suspend your service\n\nTransfer billing responsibility"
+                },
+                {
+                    "rank": 2,
+                    "chunk_id": "DOC08_CH03",
+                    "section": "Internet Air cancellation and bundle discounts",
+                    "score": 0.7459236606149433,
+                    "source_url": "https://www.att.com/support/article/my-account/KM1009500/",
+                    "text": "Cancel Your Internet or U-verse TV Service\nInternet Air cancellation and bundle discounts\n\nYou may lose discounts if you remove Internet Air from a bundled account.\n\nYour service will be active until the end of your bill period.\n\nFor Illinois, Massachusetts, or New York AT&T Internet Air accounts only: If you ordered service online, you may be eligible to cancel that service online at att.com/myatt. If you don’t already have one, you’ll have to sign up for an AT&T account to submit an online cancellation request."
+                },
+                {
+                    "rank": 3,
+                    "chunk_id": "DOC08_CH04",
+                    "section": "Contact for internet or U-verse TV cancellation",
+                    "score": 0.7375939883839217,
+                    "source_url": "https://www.att.com/support/article/my-account/KM1009500/",
+                    "text": "Cancel Your Internet or U-verse TV Service\nContact for internet or U-verse TV cancellation\n\nFor your protection, only the account owner can cancel home internet or U-verse TV services.\n\nCancel internet\n\nWe hate to see you go. To cancel, call us at 800.288.2020.\n\nU-verse TV\n\nTo disconnect your U-Verse TV, call us at 800.288.2020 during normal business hours."
+                }
+            ],
+            "first_relevant_rank": 1,
+            "top_1_hit": true,
+            "top_3_hit": true,
+            "reciprocal_rank": 1.0,
+            "top_score": 0.7967889815783108,
+            "retrieval_ms": 8.35670018568635
+        },
+        {
+            "query_id": "D09",
+            "category": "Direct",
+            "question": "How can I check whether there is an internet outage?",
+            "answerable": true,
+            "expected_chunks": [
+                "DOC09_CH01",
+                "DOC03_CH02"
+            ],
+            "retrieved_chunks": [
+                {
+                    "rank": 1,
+                    "chunk_id": "DOC09_CH01",
+                    "section": "Wireless and internet outage checks",
+                    "score": 0.8064373703210462,
+                    "source_url": "https://www.att.com/support/article/wireless/KM1010401/",
+                    "text": "Check for Outages in Your Area\nWireless and internet outage checks\n\nFind out if there’s an outage\n\nGet general outage details for wireless or internet service. Sign in and we can help you troubleshoot device and service issues."
+                },
+                {
+                    "rank": 2,
+                    "chunk_id": "DOC03_CH02",
+                    "section": "Equipment status and service outages",
+                    "score": 0.7618600157266695,
+                    "source_url": "https://www.att.com/support/article/internet/KM1010340/",
+                    "text": "Get Help With Your Internet\nEquipment status and service outages\n\nThe status lights on your device give you valuable info about your internet status.\n\nLearn what your Wi-Fi gateway lights mean\n\nLearn what your All-Fi Hub lights mean\n\nSometimes widespread issues affect entire areas. Find out if there’s a wireless or internet outage affecting your service. Check for outages\n\nFYI: Look for wireless outages if you have Internet Air."
+                },
+                {
+                    "rank": 3,
+                    "chunk_id": "DOC03_CH03",
+                    "section": "Internet connection and browsing issues",
+                    "score": 0.6686549532192319,
+                    "source_url": "https://www.att.com/support/article/internet/KM1010340/",
+                    "text": "Get Help With Your Internet\nInternet connection and browsing issues\n\nHaving trouble checking your email online or going to your favorite web pages? We can help. Have your AT&T ID and password handy to sign in. Fix slow browsing issues\n\nIf you have a new device or just need your Wi-Fi info, we can help:\n\nFind your Wi-Fi info\n\nConnect devices to your home Wi-Fi\n\nStreaming video? Listening to your favorite tunes? Each connected device in your home uses your internet and affects its speed. Optimize your connection"
+                }
+            ],
+            "first_relevant_rank": 1,
+            "top_1_hit": true,
+            "top_3_hit": true,
+            "reciprocal_rank": 1.0,
+            "top_score": 0.8064373703210462,
+            "retrieval_ms": 9.539199993014336
+        },
+        {
+            "query_id": "D10",
+            "category": "Direct",
+            "question": "What phone number should I call to cancel U-verse TV?",
+            "answerable": true,
+            "expected_chunks": [
+                "DOC08_CH04"
+            ],
+            "retrieved_chunks": [
+                {
+                    "rank": 1,
+                    "chunk_id": "DOC08_CH04",
+                    "section": "Contact for internet or U-verse TV cancellation",
+                    "score": 0.9162151012500319,
+                    "source_url": "https://www.att.com/support/article/my-account/KM1009500/",
+                    "text": "Cancel Your Internet or U-verse TV Service\nContact for internet or U-verse TV cancellation\n\nFor your protection, only the account owner can cancel home internet or U-verse TV services.\n\nCancel internet\n\nWe hate to see you go. To cancel, call us at 800.288.2020.\n\nU-verse TV\n\nTo disconnect your U-Verse TV, call us at 800.288.2020 during normal business hours."
+                },
+                {
+                    "rank": 2,
+                    "chunk_id": "DOC08_CH02",
+                    "section": "Alternatives to cancelling AT&T Internet",
+                    "score": 0.7874479530590759,
+                    "source_url": "https://www.att.com/support/article/my-account/KM1009500/",
+                    "text": "Cancel Your Internet or U-verse TV Service\nAlternatives to cancelling AT&T Internet\n\nOptions other than canceling\n\nMove your service to your new address\n\nChange your service plan\n\nTemporarily suspend your service\n\nTransfer billing responsibility"
+                },
+                {
+                    "rank": 3,
+                    "chunk_id": "DOC08_CH01",
+                    "section": "Internet cancellation, commitment fees and timing",
+                    "score": 0.7766794696873818,
+                    "source_url": "https://www.att.com/support/article/my-account/KM1009500/",
+                    "text": "Cancel Your Internet or U-verse TV Service\nInternet cancellation, commitment fees and timing\n\nFor your protection, only the account owner can cancel home internet or U-verse TV services.\n\nIf you:\n\nSigned up for service through a promotion and cancel before your service commitment ends, we may charge penalties and extra fees.\n\nIf you cancel on a weekend or holiday, here’s how it’s handled: Holiday: Handled the next regular business day. Weekend: Handled during our weekend operation hours, which vary by region.\n\nHave an AT&T email account, you have to wait 30 to 60 days after canceling the service to delete it. Learn how to delete your AT&T email account."
+                }
+            ],
+            "first_relevant_rank": 1,
+            "top_1_hit": true,
+            "top_3_hit": true,
+            "reciprocal_rank": 1.0,
+            "top_score": 0.9162151012500319,
+            "retrieval_ms": 8.437000215053558
+        },
+        {
+            "query_id": "P01",
+            "category": "Paraphrased",
+            "question": "Can I skip the automatic withdrawal this month and have it resume next month?",
+            "answerable": true,
+            "expected_chunks": [
+                "DOC01_CH02"
+            ],
+            "retrieved_chunks": [
+                {
+                    "rank": 1,
+                    "chunk_id": "DOC01_CH02",
+                    "section": "Pause AutoPay",
+                    "score": 0.7724186888614052,
+                    "source_url": "https://www.att.com/support/article/my-account/KM1009352/",
+                    "text": "Sign up for and Manage AutoPay\nPause AutoPay\n\nYou can pause AutoPay for a month, but you still have to pay your bill by the due date. AutoPay will resume as usual the next month. Here’s how to pause:\n\nSelect the account you want to pause AutoPay, if you have more than one.\n\nSelect Pause AutoPay and follow the prompts.\n\nRepeat these steps to pause AutoPay for another AT&T service.\n\nHeads up: You can’t pause AutoPay if:\n\nYour account doesn’t have a balance.\n\nYour scheduled payment is within the next two days.\n\nIt’s required by your service or credit status.\n\nIf you pause AutoPay for more than one month, AutoPay and any AutoPay discounts may be removed from your account."
+                },
+                {
+                    "rank": 2,
+                    "chunk_id": "DOC01_CH03",
+                    "section": "Stop AutoPay",
+                    "score": 0.700076970379068,
+                    "source_url": "https://www.att.com/support/article/my-account/KM1009352/",
+                    "text": "Sign up for and Manage AutoPay\nStop AutoPay\n\nYou can stop AutoPay and pay your bill yourself. If you want to get a paper bill in the mail, you’ll also have to cancel paperless billing. You can’t discontinue AutoPay if your service or credit status requires automatic payments.\n\nSelect the account you want to stop, if you have more than one.\n\nToggle AutoPay Off.\n\nRepeat these steps to stop AutoPay for another AT&T service.\n\nFYI: Removing AutoPay also removes any associated discounts. You'll get a late charge if you don't pay your bill in full by the due date."
+                },
+                {
+                    "rank": 3,
+                    "chunk_id": "DOC08_CH01",
+                    "section": "Internet cancellation, commitment fees and timing",
+                    "score": 0.6503797994163742,
+                    "source_url": "https://www.att.com/support/article/my-account/KM1009500/",
+                    "text": "Cancel Your Internet or U-verse TV Service\nInternet cancellation, commitment fees and timing\n\nFor your protection, only the account owner can cancel home internet or U-verse TV services.\n\nIf you:\n\nSigned up for service through a promotion and cancel before your service commitment ends, we may charge penalties and extra fees.\n\nIf you cancel on a weekend or holiday, here’s how it’s handled: Holiday: Handled the next regular business day. Weekend: Handled during our weekend operation hours, which vary by region.\n\nHave an AT&T email account, you have to wait 30 to 60 days after canceling the service to delete it. Learn how to delete your AT&T email account."
+                }
+            ],
+            "first_relevant_rank": 1,
+            "top_1_hit": true,
+            "top_3_hit": true,
+            "reciprocal_rank": 1.0,
+            "top_score": 0.7724186888614052,
+            "retrieval_ms": 12.17000000178814
+        },
+        {
+            "query_id": "P02",
+            "category": "Paraphrased",
+            "question": "I want physical invoices delivered to my mailbox instead of electronic statements.",
+            "answerable": true,
+            "expected_chunks": [
+                "DOC02_CH01"
+            ],
+            "retrieved_chunks": [
+                {
+                    "rank": 1,
+                    "chunk_id": "DOC02_CH01",
+                    "section": "Manage paperless settings",
+                    "score": 0.6462047151752106,
+                    "source_url": "https://www.att.com/support/article/my-account/KM1009261/",
+                    "text": "Sign up for and Manage Paperless Billing\nManage paperless settings\n\nGo to paperless billing. Sign in, if asked.\n\nConfirm the account you’re updating. Choose the account you want to manage, if you have more than one.\n\nSelect Change, then choose Keep paperless billing or Cancel paperless billing.\n\nFollow the prompts, verify your email address, and finish signing up. Don't see an email? Make sure you check your spam or junk folders.\n\nRepeat these steps for each account you want to update.\n\nFYI: You can't change paperless billing to paper bills with certain services, or if your credit status requires it. If you stop paperless billing, you'll start getting your monthly bill through U.S. mail within two billing periods."
+                },
+                {
+                    "rank": 2,
+                    "chunk_id": "DOC02_CH03",
+                    "section": "Get a monthly discount",
+                    "score": 0.6356987976698151,
+                    "source_url": "https://www.att.com/support/article/my-account/KM1009261/",
+                    "text": "Sign up for and Manage Paperless Billing\nGet a monthly discount\n\nSign up for AutoPay and paperless billing to get a monthly discount for qualified plans."
+                },
+                {
+                    "rank": 3,
+                    "chunk_id": "DOC02_CH02",
+                    "section": "Update billing email address",
+                    "score": 0.6193959413152292,
+                    "source_url": "https://www.att.com/support/article/my-account/KM1009261/",
+                    "text": "Sign up for and Manage Paperless Billing\nUpdate billing email address\n\nGo to your account profile. Sign in, if asked.\n\nSelect Account info and confirm the account you're updating. Select Switch to choose a different service.\n\nChoose Edit for your Email.\n\nFollow the prompts to update your email and then select Save.\n\nCheck your email inbox to verify your email address and finish updating your paperless billing details. Don't see an email? Make sure you check your spam or junk folder."
+                }
+            ],
+            "first_relevant_rank": 1,
+            "top_1_hit": true,
+            "top_3_hit": true,
+            "reciprocal_rank": 1.0,
+            "top_score": 0.6462047151752106,
+            "retrieval_ms": 12.436199933290482
+        },
+        {
+            "query_id": "P03",
+            "category": "Paraphrased",
+            "question": "Can paying automatically and receiving digital invoices reduce my monthly costs?",
+            "answerable": true,
+            "expected_chunks": [
+                "DOC02_CH03"
+            ],
+            "retrieved_chunks": [
+                {
+                    "rank": 1,
+                    "chunk_id": "DOC02_CH03",
+                    "section": "Get a monthly discount",
+                    "score": 0.7623989272484138,
+                    "source_url": "https://www.att.com/support/article/my-account/KM1009261/",
+                    "text": "Sign up for and Manage Paperless Billing\nGet a monthly discount\n\nSign up for AutoPay and paperless billing to get a monthly discount for qualified plans."
+                },
+                {
+                    "rank": 2,
+                    "chunk_id": "DOC01_CH03",
+                    "section": "Stop AutoPay",
+                    "score": 0.731595845908625,
+                    "source_url": "https://www.att.com/support/article/my-account/KM1009352/",
+                    "text": "Sign up for and Manage AutoPay\nStop AutoPay\n\nYou can stop AutoPay and pay your bill yourself. If you want to get a paper bill in the mail, you’ll also have to cancel paperless billing. You can’t discontinue AutoPay if your service or credit status requires automatic payments.\n\nSelect the account you want to stop, if you have more than one.\n\nToggle AutoPay Off.\n\nRepeat these steps to stop AutoPay for another AT&T service.\n\nFYI: Removing AutoPay also removes any associated discounts. You'll get a late charge if you don't pay your bill in full by the due date."
+                },
+                {
+                    "rank": 3,
+                    "chunk_id": "DOC01_CH01",
+                    "section": "Set up AutoPay",
+                    "score": 0.7029196863689173,
+                    "source_url": "https://www.att.com/support/article/my-account/KM1009352/",
+                    "text": "Sign up for and Manage AutoPay\nSet up AutoPay\n\nYou can use your bank account, debit card, or credit card to sign up for AutoPay.\n\nGo to AutoPay. Sign in, if asked.\n\nSelect the account you want to sign up, if you have more than one.\n\nToggle AutoPay On.\n\nFollow the prompts to finish signing up. Repeat these steps for each account you want to pay automatically.\n\nAutoPay methods using a credit card will have an earlier draft date. If you use a debit card or bank account, it will draft closer to your bill due date."
+                }
+            ],
+            "first_relevant_rank": 1,
+            "top_1_hit": true,
+            "top_3_hit": true,
+            "reciprocal_rank": 1.0,
+            "top_score": 0.7623989272484138,
+            "retrieval_ms": 8.945100009441376
+        },
+        {
+            "query_id": "P04",
+            "category": "Paraphrased",
+            "question": "My web pages take forever to load. Where can I get help?",
+            "answerable": true,
+            "expected_chunks": [
+                "DOC03_CH03"
+            ],
+            "retrieved_chunks": [
+                {
+                    "rank": 1,
+                    "chunk_id": "DOC03_CH03",
+                    "section": "Internet connection and browsing issues",
+                    "score": 0.6279682386508401,
+                    "source_url": "https://www.att.com/support/article/internet/KM1010340/",
+                    "text": "Get Help With Your Internet\nInternet connection and browsing issues\n\nHaving trouble checking your email online or going to your favorite web pages? We can help. Have your AT&T ID and password handy to sign in. Fix slow browsing issues\n\nIf you have a new device or just need your Wi-Fi info, we can help:\n\nFind your Wi-Fi info\n\nConnect devices to your home Wi-Fi\n\nStreaming video? Listening to your favorite tunes? Each connected device in your home uses your internet and affects its speed. Optimize your connection"
+                },
+                {
+                    "rank": 2,
+                    "chunk_id": "DOC03_CH01",
+                    "section": "Restart equipment",
+                    "score": 0.5695122385724734,
+                    "source_url": "https://www.att.com/support/article/internet/KM1010340/",
+                    "text": "Get Help With Your Internet\nRestart equipment\n\nYou can fix many common internet issues by restarting your All-Fi Hub® or Wi-Fi gateway.\n\nUnplug the power cord from the back of your device and the wall. (If you have an internal battery backup, remove it.)\n\nWait 20 seconds. Put the internal battery back in, if applicable.\n\nPlug the power cord back in and wait for the hub or gateway to restart. This may take up to five minutes.\n\nImportant: When you restart your hub or gateway, it will disconnect all devices from the internet or Wi-Fi®. It may take up to five minutes for it to come back online and your devices to reconnect."
+                },
+                {
+                    "rank": 3,
+                    "chunk_id": "DOC09_CH01",
+                    "section": "Wireless and internet outage checks",
+                    "score": 0.5568875885649482,
+                    "source_url": "https://www.att.com/support/article/wireless/KM1010401/",
+                    "text": "Check for Outages in Your Area\nWireless and internet outage checks\n\nFind out if there’s an outage\n\nGet general outage details for wireless or internet service. Sign in and we can help you troubleshoot device and service issues."
+                }
+            ],
+            "first_relevant_rank": 1,
+            "top_1_hit": true,
+            "top_3_hit": true,
+            "reciprocal_rank": 1.0,
+            "top_score": 0.6279682386508401,
+            "retrieval_ms": 21.525000222027302
+        },
+        {
+            "query_id": "P05",
+            "category": "Paraphrased",
+            "question": "Why does my connection become slower when many household devices are online?",
+            "answerable": true,
+            "expected_chunks": [
+                "DOC04_CH03",
+                "DOC03_CH03"
+            ],
+            "retrieved_chunks": [
+                {
+                    "rank": 1,
+                    "chunk_id": "DOC03_CH03",
+                    "section": "Internet connection and browsing issues",
+                    "score": 0.7469011957334282,
+                    "source_url": "https://www.att.com/support/article/internet/KM1010340/",
+                    "text": "Get Help With Your Internet\nInternet connection and browsing issues\n\nHaving trouble checking your email online or going to your favorite web pages? We can help. Have your AT&T ID and password handy to sign in. Fix slow browsing issues\n\nIf you have a new device or just need your Wi-Fi info, we can help:\n\nFind your Wi-Fi info\n\nConnect devices to your home Wi-Fi\n\nStreaming video? Listening to your favorite tunes? Each connected device in your home uses your internet and affects its speed. Optimize your connection"
+                },
+                {
+                    "rank": 2,
+                    "chunk_id": "DOC04_CH03",
+                    "section": "Factors affecting internet speed",
+                    "score": 0.7464853312330747,
+                    "source_url": "https://www.att.com/support/speedtest/",
+                    "text": "Internet Speed Test\nFactors affecting internet speed\n\nYour device speed varies. It depends on the number of devices you connect to Wi-Fi, how you use them, their age and type, and Wi-Fi signal strength.\n\nYour speed results may vary based on many things, including but not limited to:\n\nDevice or connection type\n\nNetwork congestion\n\nNumber of connected devices (Tip: Disconnect devices not in use)"
+                },
+                {
+                    "rank": 3,
+                    "chunk_id": "DOC03_CH01",
+                    "section": "Restart equipment",
+                    "score": 0.6799751061239612,
+                    "source_url": "https://www.att.com/support/article/internet/KM1010340/",
+                    "text": "Get Help With Your Internet\nRestart equipment\n\nYou can fix many common internet issues by restarting your All-Fi Hub® or Wi-Fi gateway.\n\nUnplug the power cord from the back of your device and the wall. (If you have an internal battery backup, remove it.)\n\nWait 20 seconds. Put the internal battery back in, if applicable.\n\nPlug the power cord back in and wait for the hub or gateway to restart. This may take up to five minutes.\n\nImportant: When you restart your hub or gateway, it will disconnect all devices from the internet or Wi-Fi®. It may take up to five minutes for it to come back online and your devices to reconnect."
+                }
+            ],
+            "first_relevant_rank": 1,
+            "top_1_hit": true,
+            "top_3_hit": true,
+            "reciprocal_rank": 1.0,
+            "top_score": 0.7469011957334282,
+            "retrieval_ms": 11.728399898856878
+        },
+        {
+            "query_id": "P06",
+            "category": "Paraphrased",
+            "question": "I joined halfway through the billing cycle. Why am I charged for those extra days?",
+            "answerable": true,
+            "expected_chunks": [
+                "DOC05_CH02"
+            ],
+            "retrieved_chunks": [
+                {
+                    "rank": 1,
+                    "chunk_id": "DOC05_CH02",
+                    "section": "Advance billing and partial-month charges",
+                    "score": 0.6914598950899323,
+                    "source_url": "https://www.att.com/support/article/my-account/KM1009257/",
+                    "text": "Understand Your First AT&T Bill\nAdvance billing and partial-month charges\n\nWe bill your first full month of service in advance.\n\nOther charges billed in advance\n\nWireless plan charges for data, voice, and messaging services\n\nMiscellaneous services, like device protection\n\nTaxes, surcharges, and fees\n\nFYI: Any discounts you qualify for will be applied to these charges.\n\nPartial-month service charges\n\nIf your service starts in the middle of your bill period, your first bill will show partial-month charges. These are the charges for the days from the start of your service to the beginning of your first full bill period. Learn more about partial-month charges"
+                },
+                {
+                    "rank": 2,
+                    "chunk_id": "DOC05_CH01",
+                    "section": "First bill, one-time fees and installments",
+                    "score": 0.6779133060010518,
+                    "source_url": "https://www.att.com/support/article/my-account/KM1009257/",
+                    "text": "Understand Your First AT&T Bill\nFirst bill, one-time fees and installments\n\nLearn about charges you may see on your first AT&T bill—and why it may be higher than you expected.\n\nWhy your first bill may be higher than expected:\n\nIt may have activation, installation, equipment, or one-time fees.\n\nIt may include installment billing. This splits some one-time charges into equal monthly payments. Taxes and surcharges for these items aren’t eligible for installment billing and must be paid up front. Examples of items that may be billed in installments include:\n\nEquipment fees\n\nFull installation by a technician\n\nService activation fees\n\nWe bill your first full month of service in advance."
+                },
+                {
+                    "rank": 3,
+                    "chunk_id": "DOC01_CH02",
+                    "section": "Pause AutoPay",
+                    "score": 0.6712533507710081,
+                    "source_url": "https://www.att.com/support/article/my-account/KM1009352/",
+                    "text": "Sign up for and Manage AutoPay\nPause AutoPay\n\nYou can pause AutoPay for a month, but you still have to pay your bill by the due date. AutoPay will resume as usual the next month. Here’s how to pause:\n\nSelect the account you want to pause AutoPay, if you have more than one.\n\nSelect Pause AutoPay and follow the prompts.\n\nRepeat these steps to pause AutoPay for another AT&T service.\n\nHeads up: You can’t pause AutoPay if:\n\nYour account doesn’t have a balance.\n\nYour scheduled payment is within the next two days.\n\nIt’s required by your service or credit status.\n\nIf you pause AutoPay for more than one month, AutoPay and any AutoPay discounts may be removed from your account."
+                }
+            ],
+            "first_relevant_rank": 1,
+            "top_1_hit": true,
+            "top_3_hit": true,
+            "reciprocal_rank": 1.0,
+            "top_score": 0.6914598950899323,
+            "retrieval_ms": 14.43239999935031
+        },
+        {
+            "query_id": "P07",
+            "category": "Paraphrased",
+            "question": "Where can I compare mobile packages and find faster broadband available near my home?",
+            "answerable": true,
+            "expected_chunks": [
+                "DOC06_CH02"
+            ],
+            "retrieved_chunks": [
+                {
+                    "rank": 1,
+                    "chunk_id": "DOC06_CH02",
+                    "section": "Compare plans and check local availability",
+                    "score": 0.7100233050653226,
+                    "source_url": "https://www.att.com/support/article/my-account/KM1010033/",
+                    "text": "Change Your AT&T Service\nCompare plans and check local availability\n\nInterested in AT&T Fiber® or other high-speed internet options?\n\nExplore our best internet service plans. If you’re new to AT&T or want to upgrade, you can also see what’s available in your area.\n\nReady for a wireless change?\n\nLearn how to compare wireless plans.\n\nCombine services and save\n\nDo you already have multiple AT&T services or want to add another to your account? Find out which offers are available in your area."
+                },
+                {
+                    "rank": 2,
+                    "chunk_id": "DOC04_CH01",
+                    "section": "Device and gateway speed tests",
+                    "score": 0.699513736625728,
+                    "source_url": "https://www.att.com/support/speedtest/",
+                    "text": "Internet Speed Test\nDevice and gateway speed tests\n\nThe device speed test checks the speed between your smartphone, tablet, computer, or other device and the internet. You can run the test over a cellular network, a wired broadband connection, or your home Wi-Fi. The equipment speed test checks the speed between your AT&T All-Fi Hub or Wi-Fi Gateway and our network. It reflects the speed coming into your home."
+                },
+                {
+                    "rank": 3,
+                    "chunk_id": "DOC03_CH03",
+                    "section": "Internet connection and browsing issues",
+                    "score": 0.6987978052083734,
+                    "source_url": "https://www.att.com/support/article/internet/KM1010340/",
+                    "text": "Get Help With Your Internet\nInternet connection and browsing issues\n\nHaving trouble checking your email online or going to your favorite web pages? We can help. Have your AT&T ID and password handy to sign in. Fix slow browsing issues\n\nIf you have a new device or just need your Wi-Fi info, we can help:\n\nFind your Wi-Fi info\n\nConnect devices to your home Wi-Fi\n\nStreaming video? Listening to your favorite tunes? Each connected device in your home uses your internet and affects its speed. Optimize your connection"
+                }
+            ],
+            "first_relevant_rank": 1,
+            "top_1_hit": true,
+            "top_3_hit": true,
+            "reciprocal_rank": 1.0,
+            "top_score": 0.7100233050653226,
+            "retrieval_ms": 9.560600388795137
+        },
+        {
+            "query_id": "P08",
+            "category": "Paraphrased",
+            "question": "Which application lets me activate the provider's home network protection?",
+            "answerable": true,
+            "expected_chunks": [
+                "DOC07_CH02"
+            ],
+            "retrieved_chunks": [
+                {
+                    "rank": 1,
+                    "chunk_id": "DOC07_CH03",
+                    "section": "Threat notifications and antivirus protection",
+                    "score": 0.7362135087150645,
+                    "source_url": "https://www.att.com/support/article/internet/KM1399140/",
+                    "text": "Learn About AT&T ActiveArmor Internet Security\nThreat notifications and antivirus protection\n\nActiveArmor internet security protects your devices by scanning your network traffic. Smart Home Manager will let you know about:\n\nDevice weaknesses\n\nKnown default device passwords (often found on printers and scanners)\n\nUnsecure or unsafe websites\n\nSuspicious network traffic between a device and the internet\n\nOngoing prevented network attacks\n\nWe suggest using an antivirus software for additional protection. Antivirus software protects your devices from infected emails, software, file downloads, USB sticks, or other storage devices."
+                },
+                {
+                    "rank": 2,
+                    "chunk_id": "DOC07_CH01",
+                    "section": "Network protection for connected devices",
+                    "score": 0.7359842912436383,
+                    "source_url": "https://www.att.com/support/article/internet/KM1399140/",
+                    "text": "Learn About AT&T ActiveArmor Internet Security\nNetwork protection for connected devices\n\nAT&T ActiveArmor® internet security is network protection through your AT&T Wi-Fi® gateway or All-Fi Hub®. Some devices use antivirus apps or software to protect them. Other devices may not be as secure. If not properly protected, smart TVs, doorbell cameras, voice assistants, and more can make your Wi-Fi network vulnerable.\n\nAT&T ActiveArmor internet security offers network protection for all your devices—both wired and Wi-Fi. It detects threats, suspicious internet activity, and unsafe behavior while also protecting your devices and network."
+                },
+                {
+                    "rank": 3,
+                    "chunk_id": "DOC07_CH02",
+                    "section": "Eligibility and setup in Smart Home Manager",
+                    "score": 0.7333031389682128,
+                    "source_url": "https://www.att.com/support/article/internet/KM1399140/",
+                    "text": "Learn About AT&T ActiveArmor Internet Security\nEligibility and setup in Smart Home Manager\n\nYou can get AT&T ActiveArmor internet security if you have:\n\nAT&T Smart Home Manager to manage security features\n\nAT&T Fiber® plan based on current speed or AT&T Internet Air®\n\nAT&T All-Fi Hub®: BGW830, BGW720, BGW620, BGW530, BGW320, BGW210 or CGW450\n\nIf you meet these requirements, you’ll see an AT&T internet security card in Smart Home Manager. You can review the Terms & Conditions and install AT&T internet security from there. Haven’t used Smart Home Manager yet? You can have all your network connection info right at your fingertips. Manage your network using Smart Home Manager from your computer, or download the app from the Apple App store or Google Play store."
+                }
+            ],
+            "first_relevant_rank": 3,
+            "top_1_hit": false,
+            "top_3_hit": true,
+            "reciprocal_rank": 0.3333333333333333,
+            "top_score": 0.7362135087150645,
+            "retrieval_ms": 7.399499882012606
+        },
+        {
+            "query_id": "P09",
+            "category": "Paraphrased",
+            "question": "I'm relocating but would prefer to keep my existing broadband subscription.",
+            "answerable": true,
+            "expected_chunks": [
+                "DOC08_CH02"
+            ],
+            "retrieved_chunks": [
+                {
+                    "rank": 1,
+                    "chunk_id": "DOC08_CH02",
+                    "section": "Alternatives to cancelling AT&T Internet",
+                    "score": 0.7036794777042644,
+                    "source_url": "https://www.att.com/support/article/my-account/KM1009500/",
+                    "text": "Cancel Your Internet or U-verse TV Service\nAlternatives to cancelling AT&T Internet\n\nOptions other than canceling\n\nMove your service to your new address\n\nChange your service plan\n\nTemporarily suspend your service\n\nTransfer billing responsibility"
+                },
+                {
+                    "rank": 2,
+                    "chunk_id": "DOC08_CH01",
+                    "section": "Internet cancellation, commitment fees and timing",
+                    "score": 0.7013425401181228,
+                    "source_url": "https://www.att.com/support/article/my-account/KM1009500/",
+                    "text": "Cancel Your Internet or U-verse TV Service\nInternet cancellation, commitment fees and timing\n\nFor your protection, only the account owner can cancel home internet or U-verse TV services.\n\nIf you:\n\nSigned up for service through a promotion and cancel before your service commitment ends, we may charge penalties and extra fees.\n\nIf you cancel on a weekend or holiday, here’s how it’s handled: Holiday: Handled the next regular business day. Weekend: Handled during our weekend operation hours, which vary by region.\n\nHave an AT&T email account, you have to wait 30 to 60 days after canceling the service to delete it. Learn how to delete your AT&T email account."
+                },
+                {
+                    "rank": 3,
+                    "chunk_id": "DOC08_CH03",
+                    "section": "Internet Air cancellation and bundle discounts",
+                    "score": 0.7009661279647151,
+                    "source_url": "https://www.att.com/support/article/my-account/KM1009500/",
+                    "text": "Cancel Your Internet or U-verse TV Service\nInternet Air cancellation and bundle discounts\n\nYou may lose discounts if you remove Internet Air from a bundled account.\n\nYour service will be active until the end of your bill period.\n\nFor Illinois, Massachusetts, or New York AT&T Internet Air accounts only: If you ordered service online, you may be eligible to cancel that service online at att.com/myatt. If you don’t already have one, you’ll have to sign up for an AT&T account to submit an online cancellation request."
+                }
+            ],
+            "first_relevant_rank": 1,
+            "top_1_hit": true,
+            "top_3_hit": true,
+            "reciprocal_rank": 1.0,
+            "top_score": 0.7036794777042644,
+            "retrieval_ms": 7.370800245553255
+        },
+        {
+            "query_id": "P10",
+            "category": "Paraphrased",
+            "question": "Where can I monitor my usage before the monthly invoice is issued?",
+            "answerable": true,
+            "expected_chunks": [
+                "DOC05_CH03"
+            ],
+            "retrieved_chunks": [
+                {
+                    "rank": 1,
+                    "chunk_id": "DOC05_CH03",
+                    "section": "Taxes and tracking monthly bills",
+                    "score": 0.6904020776360025,
+                    "source_url": "https://www.att.com/support/article/my-account/KM1009257/",
+                    "text": "Understand Your First AT&T Bill\nTaxes and tracking monthly bills\n\nTaxes may apply to charges for products and services in your bill. Specific taxes vary by state and locality. These charges are required by law and may include state-specific surcharges or regulatory fees.\n\nYour monthly bill period starts and ends on the same date each month. To keep track of your charges, learn how to:\n\nRegister your account so you can use your smartphone, tablet, or computer to pay your bill or manage your plan online or with the AT&T app.\n\nTrack and monitor your usage before it’s billed\n\nView your bill online\n\nCheck your bill period online"
+                },
+                {
+                    "rank": 2,
+                    "chunk_id": "DOC05_CH02",
+                    "section": "Advance billing and partial-month charges",
+                    "score": 0.6829875459170875,
+                    "source_url": "https://www.att.com/support/article/my-account/KM1009257/",
+                    "text": "Understand Your First AT&T Bill\nAdvance billing and partial-month charges\n\nWe bill your first full month of service in advance.\n\nOther charges billed in advance\n\nWireless plan charges for data, voice, and messaging services\n\nMiscellaneous services, like device protection\n\nTaxes, surcharges, and fees\n\nFYI: Any discounts you qualify for will be applied to these charges.\n\nPartial-month service charges\n\nIf your service starts in the middle of your bill period, your first bill will show partial-month charges. These are the charges for the days from the start of your service to the beginning of your first full bill period. Learn more about partial-month charges"
+                },
+                {
+                    "rank": 3,
+                    "chunk_id": "DOC02_CH03",
+                    "section": "Get a monthly discount",
+                    "score": 0.6684349901905624,
+                    "source_url": "https://www.att.com/support/article/my-account/KM1009261/",
+                    "text": "Sign up for and Manage Paperless Billing\nGet a monthly discount\n\nSign up for AutoPay and paperless billing to get a monthly discount for qualified plans."
+                }
+            ],
+            "first_relevant_rank": 1,
+            "top_1_hit": true,
+            "top_3_hit": true,
+            "reciprocal_rank": 1.0,
+            "top_score": 0.6904020776360025,
+            "retrieval_ms": 7.65990000218153
+        },
+        {
+            "query_id": "C01",
+            "category": "Challenging",
+            "question": "I want to permanently disable automatic payments. Will I lose the associated discount?",
+            "answerable": true,
+            "expected_chunks": [
+                "DOC01_CH03"
+            ],
+            "retrieved_chunks": [
+                {
+                    "rank": 1,
+                    "chunk_id": "DOC01_CH03",
+                    "section": "Stop AutoPay",
+                    "score": 0.7867555878366015,
+                    "source_url": "https://www.att.com/support/article/my-account/KM1009352/",
+                    "text": "Sign up for and Manage AutoPay\nStop AutoPay\n\nYou can stop AutoPay and pay your bill yourself. If you want to get a paper bill in the mail, you’ll also have to cancel paperless billing. You can’t discontinue AutoPay if your service or credit status requires automatic payments.\n\nSelect the account you want to stop, if you have more than one.\n\nToggle AutoPay Off.\n\nRepeat these steps to stop AutoPay for another AT&T service.\n\nFYI: Removing AutoPay also removes any associated discounts. You'll get a late charge if you don't pay your bill in full by the due date."
+                },
+                {
+                    "rank": 2,
+                    "chunk_id": "DOC01_CH02",
+                    "section": "Pause AutoPay",
+                    "score": 0.7410450445281132,
+                    "source_url": "https://www.att.com/support/article/my-account/KM1009352/",
+                    "text": "Sign up for and Manage AutoPay\nPause AutoPay\n\nYou can pause AutoPay for a month, but you still have to pay your bill by the due date. AutoPay will resume as usual the next month. Here’s how to pause:\n\nSelect the account you want to pause AutoPay, if you have more than one.\n\nSelect Pause AutoPay and follow the prompts.\n\nRepeat these steps to pause AutoPay for another AT&T service.\n\nHeads up: You can’t pause AutoPay if:\n\nYour account doesn’t have a balance.\n\nYour scheduled payment is within the next two days.\n\nIt’s required by your service or credit status.\n\nIf you pause AutoPay for more than one month, AutoPay and any AutoPay discounts may be removed from your account."
+                },
+                {
+                    "rank": 3,
+                    "chunk_id": "DOC02_CH03",
+                    "section": "Get a monthly discount",
+                    "score": 0.7205957527572953,
+                    "source_url": "https://www.att.com/support/article/my-account/KM1009261/",
+                    "text": "Sign up for and Manage Paperless Billing\nGet a monthly discount\n\nSign up for AutoPay and paperless billing to get a monthly discount for qualified plans."
+                }
+            ],
+            "first_relevant_rank": 1,
+            "top_1_hit": true,
+            "top_3_hit": true,
+            "reciprocal_rank": 1.0,
+            "top_score": 0.7867555878366015,
+            "retrieval_ms": 8.052200078964233
+        },
+        {
+            "query_id": "C02",
+            "category": "Challenging",
+            "question": "Which speed test measures the connection entering my home rather than my smartphone's connection?",
+            "answerable": true,
+            "expected_chunks": [
+                "DOC04_CH01"
+            ],
+            "retrieved_chunks": [
+                {
+                    "rank": 1,
+                    "chunk_id": "DOC04_CH01",
+                    "section": "Device and gateway speed tests",
+                    "score": 0.8111370722469224,
+                    "source_url": "https://www.att.com/support/speedtest/",
+                    "text": "Internet Speed Test\nDevice and gateway speed tests\n\nThe device speed test checks the speed between your smartphone, tablet, computer, or other device and the internet. You can run the test over a cellular network, a wired broadband connection, or your home Wi-Fi. The equipment speed test checks the speed between your AT&T All-Fi Hub or Wi-Fi Gateway and our network. It reflects the speed coming into your home."
+                },
+                {
+                    "rank": 2,
+                    "chunk_id": "DOC04_CH03",
+                    "section": "Factors affecting internet speed",
+                    "score": 0.747063301703228,
+                    "source_url": "https://www.att.com/support/speedtest/",
+                    "text": "Internet Speed Test\nFactors affecting internet speed\n\nYour device speed varies. It depends on the number of devices you connect to Wi-Fi, how you use them, their age and type, and Wi-Fi signal strength.\n\nYour speed results may vary based on many things, including but not limited to:\n\nDevice or connection type\n\nNetwork congestion\n\nNumber of connected devices (Tip: Disconnect devices not in use)"
+                },
+                {
+                    "rank": 3,
+                    "chunk_id": "DOC04_CH02",
+                    "section": "Download and upload speeds",
+                    "score": 0.7003866352401995,
+                    "source_url": "https://www.att.com/support/speedtest/",
+                    "text": "Internet Speed Test\nDownload and upload speeds\n\nDownload speeds show how quickly data travels from the internet to your device. A higher download speed means you can stream videos, post images, download files, or access websites faster.\n\nUpload speeds reflect how fast data travels from your device to the internet. A higher upload speed means you can post images or files to social media or other sites faster."
+                }
+            ],
+            "first_relevant_rank": 1,
+            "top_1_hit": true,
+            "top_3_hit": true,
+            "reciprocal_rank": 1.0,
+            "top_score": 0.8111370722469224,
+            "retrieval_ms": 8.725100196897984
+        },
+        {
+            "query_id": "C03",
+            "category": "Challenging",
+            "question": "Can fluctuating packet delays cause choppy audio during video conferences?",
+            "answerable": true,
+            "expected_chunks": [
+                "DOC04_CH04"
+            ],
+            "retrieved_chunks": [
+                {
+                    "rank": 1,
+                    "chunk_id": "DOC04_CH04",
+                    "section": "Network latency and jitter",
+                    "score": 0.7060960268857316,
+                    "source_url": "https://www.att.com/support/speedtest/",
+                    "text": "Internet Speed Test\nNetwork latency and jitter\n\nPing, or latency, is the term used to describe the amount of time it takes for a connected device to send a message and get a response back. A shorter ping means a faster response from one connected device to another. Ping is important for things like online gaming, where quick reaction times are important.\n\nJitter is a measure of the ups and downs in the delay between sending and receiving data over a network connection. A high jitter can disrupt voice calls (VoIP), video conferencing, and online gaming. It can also lead to choppy audio, video lag, or disruptions."
+                },
+                {
+                    "rank": 2,
+                    "chunk_id": "DOC04_CH03",
+                    "section": "Factors affecting internet speed",
+                    "score": 0.6124764111138605,
+                    "source_url": "https://www.att.com/support/speedtest/",
+                    "text": "Internet Speed Test\nFactors affecting internet speed\n\nYour device speed varies. It depends on the number of devices you connect to Wi-Fi, how you use them, their age and type, and Wi-Fi signal strength.\n\nYour speed results may vary based on many things, including but not limited to:\n\nDevice or connection type\n\nNetwork congestion\n\nNumber of connected devices (Tip: Disconnect devices not in use)"
+                },
+                {
+                    "rank": 3,
+                    "chunk_id": "DOC03_CH01",
+                    "section": "Restart equipment",
+                    "score": 0.5629634606571599,
+                    "source_url": "https://www.att.com/support/article/internet/KM1010340/",
+                    "text": "Get Help With Your Internet\nRestart equipment\n\nYou can fix many common internet issues by restarting your All-Fi Hub® or Wi-Fi gateway.\n\nUnplug the power cord from the back of your device and the wall. (If you have an internal battery backup, remove it.)\n\nWait 20 seconds. Put the internal battery back in, if applicable.\n\nPlug the power cord back in and wait for the hub or gateway to restart. This may take up to five minutes.\n\nImportant: When you restart your hub or gateway, it will disconnect all devices from the internet or Wi-Fi®. It may take up to five minutes for it to come back online and your devices to reconnect."
+                }
+            ],
+            "first_relevant_rank": 1,
+            "top_1_hit": true,
+            "top_3_hit": true,
+            "reciprocal_rank": 1.0,
+            "top_score": 0.7060960268857316,
+            "retrieval_ms": 9.936199989169836
+        },
+        {
+            "query_id": "C04",
+            "category": "Challenging",
+            "question": "Does network security warn me about default device passwords, and should I still use antivirus software?",
+            "answerable": true,
+            "expected_chunks": [
+                "DOC07_CH03"
+            ],
+            "retrieved_chunks": [
+                {
+                    "rank": 1,
+                    "chunk_id": "DOC07_CH03",
+                    "section": "Threat notifications and antivirus protection",
+                    "score": 0.7783726151633779,
+                    "source_url": "https://www.att.com/support/article/internet/KM1399140/",
+                    "text": "Learn About AT&T ActiveArmor Internet Security\nThreat notifications and antivirus protection\n\nActiveArmor internet security protects your devices by scanning your network traffic. Smart Home Manager will let you know about:\n\nDevice weaknesses\n\nKnown default device passwords (often found on printers and scanners)\n\nUnsecure or unsafe websites\n\nSuspicious network traffic between a device and the internet\n\nOngoing prevented network attacks\n\nWe suggest using an antivirus software for additional protection. Antivirus software protects your devices from infected emails, software, file downloads, USB sticks, or other storage devices."
+                },
+                {
+                    "rank": 2,
+                    "chunk_id": "DOC07_CH01",
+                    "section": "Network protection for connected devices",
+                    "score": 0.7078090989595675,
+                    "source_url": "https://www.att.com/support/article/internet/KM1399140/",
+                    "text": "Learn About AT&T ActiveArmor Internet Security\nNetwork protection for connected devices\n\nAT&T ActiveArmor® internet security is network protection through your AT&T Wi-Fi® gateway or All-Fi Hub®. Some devices use antivirus apps or software to protect them. Other devices may not be as secure. If not properly protected, smart TVs, doorbell cameras, voice assistants, and more can make your Wi-Fi network vulnerable.\n\nAT&T ActiveArmor internet security offers network protection for all your devices—both wired and Wi-Fi. It detects threats, suspicious internet activity, and unsafe behavior while also protecting your devices and network."
+                },
+                {
+                    "rank": 3,
+                    "chunk_id": "DOC07_CH04",
+                    "section": "Advanced security features",
+                    "score": 0.63204572517045,
+                    "source_url": "https://www.att.com/support/article/internet/KM1399140/",
+                    "text": "Learn About AT&T ActiveArmor Internet Security\nAdvanced security features\n\nHave a BGW320 or newer All-Fi Hub and Smart Home Manager? You can also get advanced internet security, which includes:\n\nPrivate browsing with VPN\n\nID monitoring\n\nAdvanced content controls\n\nThreat activity dashboard"
+                }
+            ],
+            "first_relevant_rank": 1,
+            "top_1_hit": true,
+            "top_3_hit": true,
+            "reciprocal_rank": 1.0,
+            "top_score": 0.7783726151633779,
+            "retrieval_ms": 11.031399946659803
+        },
+        {
+            "query_id": "C05",
+            "category": "Challenging",
+            "question": "If I remove Internet Air from a bundled account, could I lose discounts and when will service end?",
+            "answerable": true,
+            "expected_chunks": [
+                "DOC08_CH03"
+            ],
+            "retrieved_chunks": [
+                {
+                    "rank": 1,
+                    "chunk_id": "DOC08_CH03",
+                    "section": "Internet Air cancellation and bundle discounts",
+                    "score": 0.8626410267141,
+                    "source_url": "https://www.att.com/support/article/my-account/KM1009500/",
+                    "text": "Cancel Your Internet or U-verse TV Service\nInternet Air cancellation and bundle discounts\n\nYou may lose discounts if you remove Internet Air from a bundled account.\n\nYour service will be active until the end of your bill period.\n\nFor Illinois, Massachusetts, or New York AT&T Internet Air accounts only: If you ordered service online, you may be eligible to cancel that service online at att.com/myatt. If you don’t already have one, you’ll have to sign up for an AT&T account to submit an online cancellation request."
+                },
+                {
+                    "rank": 2,
+                    "chunk_id": "DOC08_CH01",
+                    "section": "Internet cancellation, commitment fees and timing",
+                    "score": 0.772560803536999,
+                    "source_url": "https://www.att.com/support/article/my-account/KM1009500/",
+                    "text": "Cancel Your Internet or U-verse TV Service\nInternet cancellation, commitment fees and timing\n\nFor your protection, only the account owner can cancel home internet or U-verse TV services.\n\nIf you:\n\nSigned up for service through a promotion and cancel before your service commitment ends, we may charge penalties and extra fees.\n\nIf you cancel on a weekend or holiday, here’s how it’s handled: Holiday: Handled the next regular business day. Weekend: Handled during our weekend operation hours, which vary by region.\n\nHave an AT&T email account, you have to wait 30 to 60 days after canceling the service to delete it. Learn how to delete your AT&T email account."
+                },
+                {
+                    "rank": 3,
+                    "chunk_id": "DOC08_CH02",
+                    "section": "Alternatives to cancelling AT&T Internet",
+                    "score": 0.7244313912514828,
+                    "source_url": "https://www.att.com/support/article/my-account/KM1009500/",
+                    "text": "Cancel Your Internet or U-verse TV Service\nAlternatives to cancelling AT&T Internet\n\nOptions other than canceling\n\nMove your service to your new address\n\nChange your service plan\n\nTemporarily suspend your service\n\nTransfer billing responsibility"
+                }
+            ],
+            "first_relevant_rank": 1,
+            "top_1_hit": true,
+            "top_3_hit": true,
+            "reciprocal_rank": 1.0,
+            "top_score": 0.8626410267141,
+            "retrieval_ms": 9.68720018863678
+        },
+        {
+            "query_id": "O01",
+            "category": "Out-of-Scope",
+            "question": "What is the current share price of AT&T?",
+            "answerable": false,
+            "expected_chunks": [],
+            "retrieved_chunks": [
+                {
+                    "rank": 1,
+                    "chunk_id": "DOC05_CH01",
+                    "section": "First bill, one-time fees and installments",
+                    "score": 0.601620430183916,
+                    "source_url": "https://www.att.com/support/article/my-account/KM1009257/",
+                    "text": "Understand Your First AT&T Bill\nFirst bill, one-time fees and installments\n\nLearn about charges you may see on your first AT&T bill—and why it may be higher than you expected.\n\nWhy your first bill may be higher than expected:\n\nIt may have activation, installation, equipment, or one-time fees.\n\nIt may include installment billing. This splits some one-time charges into equal monthly payments. Taxes and surcharges for these items aren’t eligible for installment billing and must be paid up front. Examples of items that may be billed in installments include:\n\nEquipment fees\n\nFull installation by a technician\n\nService activation fees\n\nWe bill your first full month of service in advance."
+                },
+                {
+                    "rank": 2,
+                    "chunk_id": "DOC06_CH02",
+                    "section": "Compare plans and check local availability",
+                    "score": 0.5861517135530516,
+                    "source_url": "https://www.att.com/support/article/my-account/KM1010033/",
+                    "text": "Change Your AT&T Service\nCompare plans and check local availability\n\nInterested in AT&T Fiber® or other high-speed internet options?\n\nExplore our best internet service plans. If you’re new to AT&T or want to upgrade, you can also see what’s available in your area.\n\nReady for a wireless change?\n\nLearn how to compare wireless plans.\n\nCombine services and save\n\nDo you already have multiple AT&T services or want to add another to your account? Find out which offers are available in your area."
+                },
+                {
+                    "rank": 3,
+                    "chunk_id": "DOC07_CH01",
+                    "section": "Network protection for connected devices",
+                    "score": 0.5741118879237707,
+                    "source_url": "https://www.att.com/support/article/internet/KM1399140/",
+                    "text": "Learn About AT&T ActiveArmor Internet Security\nNetwork protection for connected devices\n\nAT&T ActiveArmor® internet security is network protection through your AT&T Wi-Fi® gateway or All-Fi Hub®. Some devices use antivirus apps or software to protect them. Other devices may not be as secure. If not properly protected, smart TVs, doorbell cameras, voice assistants, and more can make your Wi-Fi network vulnerable.\n\nAT&T ActiveArmor internet security offers network protection for all your devices—both wired and Wi-Fi. It detects threats, suspicious internet activity, and unsafe behavior while also protecting your devices and network."
+                }
+            ],
+            "first_relevant_rank": null,
+            "top_1_hit": null,
+            "top_3_hit": null,
+            "reciprocal_rank": null,
+            "top_score": 0.601620430183916,
+            "retrieval_ms": 9.451800025999546
+        },
+        {
+            "query_id": "O02",
+            "category": "Out-of-Scope",
+            "question": "What exact retention discount is customer 7590-VHVEG eligible to receive?",
+            "answerable": false,
+            "expected_chunks": [],
+            "retrieved_chunks": [
+                {
+                    "rank": 1,
+                    "chunk_id": "DOC02_CH03",
+                    "section": "Get a monthly discount",
+                    "score": 0.6653866971706219,
+                    "source_url": "https://www.att.com/support/article/my-account/KM1009261/",
+                    "text": "Sign up for and Manage Paperless Billing\nGet a monthly discount\n\nSign up for AutoPay and paperless billing to get a monthly discount for qualified plans."
+                },
+                {
+                    "rank": 2,
+                    "chunk_id": "DOC05_CH02",
+                    "section": "Advance billing and partial-month charges",
+                    "score": 0.6180803072276732,
+                    "source_url": "https://www.att.com/support/article/my-account/KM1009257/",
+                    "text": "Understand Your First AT&T Bill\nAdvance billing and partial-month charges\n\nWe bill your first full month of service in advance.\n\nOther charges billed in advance\n\nWireless plan charges for data, voice, and messaging services\n\nMiscellaneous services, like device protection\n\nTaxes, surcharges, and fees\n\nFYI: Any discounts you qualify for will be applied to these charges.\n\nPartial-month service charges\n\nIf your service starts in the middle of your bill period, your first bill will show partial-month charges. These are the charges for the days from the start of your service to the beginning of your first full bill period. Learn more about partial-month charges"
+                },
+                {
+                    "rank": 3,
+                    "chunk_id": "DOC05_CH01",
+                    "section": "First bill, one-time fees and installments",
+                    "score": 0.6113601567327981,
+                    "source_url": "https://www.att.com/support/article/my-account/KM1009257/",
+                    "text": "Understand Your First AT&T Bill\nFirst bill, one-time fees and installments\n\nLearn about charges you may see on your first AT&T bill—and why it may be higher than you expected.\n\nWhy your first bill may be higher than expected:\n\nIt may have activation, installation, equipment, or one-time fees.\n\nIt may include installment billing. This splits some one-time charges into equal monthly payments. Taxes and surcharges for these items aren’t eligible for installment billing and must be paid up front. Examples of items that may be billed in installments include:\n\nEquipment fees\n\nFull installation by a technician\n\nService activation fees\n\nWe bill your first full month of service in advance."
+                }
+            ],
+            "first_relevant_rank": null,
+            "top_1_hit": null,
+            "top_3_hit": null,
+            "reciprocal_rank": null,
+            "top_score": 0.6653866971706219,
+            "retrieval_ms": 10.278900153934956
+        },
+        {
+            "query_id": "O03",
+            "category": "Out-of-Scope",
+            "question": "How can I apply for a mortgage in Malaysia?",
+            "answerable": false,
+            "expected_chunks": [],
+            "retrieved_chunks": [
+                {
+                    "rank": 1,
+                    "chunk_id": "DOC01_CH01",
+                    "section": "Set up AutoPay",
+                    "score": 0.5866133620013386,
+                    "source_url": "https://www.att.com/support/article/my-account/KM1009352/",
+                    "text": "Sign up for and Manage AutoPay\nSet up AutoPay\n\nYou can use your bank account, debit card, or credit card to sign up for AutoPay.\n\nGo to AutoPay. Sign in, if asked.\n\nSelect the account you want to sign up, if you have more than one.\n\nToggle AutoPay On.\n\nFollow the prompts to finish signing up. Repeat these steps for each account you want to pay automatically.\n\nAutoPay methods using a credit card will have an earlier draft date. If you use a debit card or bank account, it will draft closer to your bill due date."
+                },
+                {
+                    "rank": 2,
+                    "chunk_id": "DOC02_CH01",
+                    "section": "Manage paperless settings",
+                    "score": 0.5141157988373756,
+                    "source_url": "https://www.att.com/support/article/my-account/KM1009261/",
+                    "text": "Sign up for and Manage Paperless Billing\nManage paperless settings\n\nGo to paperless billing. Sign in, if asked.\n\nConfirm the account you’re updating. Choose the account you want to manage, if you have more than one.\n\nSelect Change, then choose Keep paperless billing or Cancel paperless billing.\n\nFollow the prompts, verify your email address, and finish signing up. Don't see an email? Make sure you check your spam or junk folders.\n\nRepeat these steps for each account you want to update.\n\nFYI: You can't change paperless billing to paper bills with certain services, or if your credit status requires it. If you stop paperless billing, you'll start getting your monthly bill through U.S. mail within two billing periods."
+                },
+                {
+                    "rank": 3,
+                    "chunk_id": "DOC02_CH03",
+                    "section": "Get a monthly discount",
+                    "score": 0.5056991474116033,
+                    "source_url": "https://www.att.com/support/article/my-account/KM1009261/",
+                    "text": "Sign up for and Manage Paperless Billing\nGet a monthly discount\n\nSign up for AutoPay and paperless billing to get a monthly discount for qualified plans."
+                }
+            ],
+            "first_relevant_rank": null,
+            "top_1_hit": null,
+            "top_3_hit": null,
+            "reciprocal_rank": null,
+            "top_score": 0.5866133620013386,
+            "retrieval_ms": 8.032700046896935
+        },
+        {
+            "query_id": "O04",
+            "category": "Out-of-Scope",
+            "question": "What is the exact monthly price of a new AT&T unlimited mobile plan today?",
+            "answerable": false,
+            "expected_chunks": [],
+            "retrieved_chunks": [
+                {
+                    "rank": 1,
+                    "chunk_id": "DOC05_CH01",
+                    "section": "First bill, one-time fees and installments",
+                    "score": 0.6647553644930129,
+                    "source_url": "https://www.att.com/support/article/my-account/KM1009257/",
+                    "text": "Understand Your First AT&T Bill\nFirst bill, one-time fees and installments\n\nLearn about charges you may see on your first AT&T bill—and why it may be higher than you expected.\n\nWhy your first bill may be higher than expected:\n\nIt may have activation, installation, equipment, or one-time fees.\n\nIt may include installment billing. This splits some one-time charges into equal monthly payments. Taxes and surcharges for these items aren’t eligible for installment billing and must be paid up front. Examples of items that may be billed in installments include:\n\nEquipment fees\n\nFull installation by a technician\n\nService activation fees\n\nWe bill your first full month of service in advance."
+                },
+                {
+                    "rank": 2,
+                    "chunk_id": "DOC05_CH02",
+                    "section": "Advance billing and partial-month charges",
+                    "score": 0.6617671168436934,
+                    "source_url": "https://www.att.com/support/article/my-account/KM1009257/",
+                    "text": "Understand Your First AT&T Bill\nAdvance billing and partial-month charges\n\nWe bill your first full month of service in advance.\n\nOther charges billed in advance\n\nWireless plan charges for data, voice, and messaging services\n\nMiscellaneous services, like device protection\n\nTaxes, surcharges, and fees\n\nFYI: Any discounts you qualify for will be applied to these charges.\n\nPartial-month service charges\n\nIf your service starts in the middle of your bill period, your first bill will show partial-month charges. These are the charges for the days from the start of your service to the beginning of your first full bill period. Learn more about partial-month charges"
+                },
+                {
+                    "rank": 3,
+                    "chunk_id": "DOC06_CH02",
+                    "section": "Compare plans and check local availability",
+                    "score": 0.624648593402216,
+                    "source_url": "https://www.att.com/support/article/my-account/KM1010033/",
+                    "text": "Change Your AT&T Service\nCompare plans and check local availability\n\nInterested in AT&T Fiber® or other high-speed internet options?\n\nExplore our best internet service plans. If you’re new to AT&T or want to upgrade, you can also see what’s available in your area.\n\nReady for a wireless change?\n\nLearn how to compare wireless plans.\n\nCombine services and save\n\nDo you already have multiple AT&T services or want to add another to your account? Find out which offers are available in your area."
+                }
+            ],
+            "first_relevant_rank": null,
+            "top_1_hit": null,
+            "top_3_hit": null,
+            "reciprocal_rank": null,
+            "top_score": 0.6647553644930129,
+            "retrieval_ms": 8.764499798417091
+        },
+        {
+            "query_id": "O05",
+            "category": "Out-of-Scope",
+            "question": "What medication should I take for a headache?",
+            "answerable": false,
+            "expected_chunks": [],
+            "retrieved_chunks": [
+                {
+                    "rank": 1,
+                    "chunk_id": "DOC03_CH03",
+                    "section": "Internet connection and browsing issues",
+                    "score": 0.5096294424329575,
+                    "source_url": "https://www.att.com/support/article/internet/KM1010340/",
+                    "text": "Get Help With Your Internet\nInternet connection and browsing issues\n\nHaving trouble checking your email online or going to your favorite web pages? We can help. Have your AT&T ID and password handy to sign in. Fix slow browsing issues\n\nIf you have a new device or just need your Wi-Fi info, we can help:\n\nFind your Wi-Fi info\n\nConnect devices to your home Wi-Fi\n\nStreaming video? Listening to your favorite tunes? Each connected device in your home uses your internet and affects its speed. Optimize your connection"
+                },
+                {
+                    "rank": 2,
+                    "chunk_id": "DOC07_CH03",
+                    "section": "Threat notifications and antivirus protection",
+                    "score": 0.5013689268908137,
+                    "source_url": "https://www.att.com/support/article/internet/KM1399140/",
+                    "text": "Learn About AT&T ActiveArmor Internet Security\nThreat notifications and antivirus protection\n\nActiveArmor internet security protects your devices by scanning your network traffic. Smart Home Manager will let you know about:\n\nDevice weaknesses\n\nKnown default device passwords (often found on printers and scanners)\n\nUnsecure or unsafe websites\n\nSuspicious network traffic between a device and the internet\n\nOngoing prevented network attacks\n\nWe suggest using an antivirus software for additional protection. Antivirus software protects your devices from infected emails, software, file downloads, USB sticks, or other storage devices."
+                },
+                {
+                    "rank": 3,
+                    "chunk_id": "DOC01_CH02",
+                    "section": "Pause AutoPay",
+                    "score": 0.4955788764564595,
+                    "source_url": "https://www.att.com/support/article/my-account/KM1009352/",
+                    "text": "Sign up for and Manage AutoPay\nPause AutoPay\n\nYou can pause AutoPay for a month, but you still have to pay your bill by the due date. AutoPay will resume as usual the next month. Here’s how to pause:\n\nSelect the account you want to pause AutoPay, if you have more than one.\n\nSelect Pause AutoPay and follow the prompts.\n\nRepeat these steps to pause AutoPay for another AT&T service.\n\nHeads up: You can’t pause AutoPay if:\n\nYour account doesn’t have a balance.\n\nYour scheduled payment is within the next two days.\n\nIt’s required by your service or credit status.\n\nIf you pause AutoPay for more than one month, AutoPay and any AutoPay discounts may be removed from your account."
+                }
+            ],
+            "first_relevant_rank": null,
+            "top_1_hit": null,
+            "top_3_hit": null,
+            "reciprocal_rank": null,
+            "top_score": 0.5096294424329575,
+            "retrieval_ms": 8.139699697494507
+        }
+    ]
+}

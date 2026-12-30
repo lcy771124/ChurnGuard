@@ -1,0 +1,346 @@
+{
+  "started_utc": "2026-12-19T10:36:30.109321+00:00",
+  "planned": 10,
+  "completed": 10,
+  "passed": 7,
+  "results": [
+    {
+      "case": "Blank",
+      "expected": "request",
+      "http": 422,
+      "passed": true,
+      "retention_files_unchanged": true,
+      "elapsed_ms": 4.11,
+      "response": {
+        "detail": [
+          {
+            "type": "string_too_short",
+            "loc": [
+              "body",
+              "request"
+            ],
+            "msg": "String should have at least 1 character",
+            "input": " ",
+            "ctx": {
+              "min_length": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "case": "Too long",
+      "expected": "request",
+      "http": 422,
+      "passed": true,
+      "retention_files_unchanged": true,
+      "elapsed_ms": 2.07,
+      "response": {
+        "detail": [
+          {
+            "type": "string_too_long",
+            "loc": [
+              "body",
+              "request"
+            ],
+            "msg": "String should have at most 600 characters",
+            "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "ctx": {
+              "max_length": 600
+            }
+          }
+        ]
+      }
+    },
+    {
+      "case": "Extra field",
+      "expected": "extra",
+      "http": 422,
+      "passed": true,
+      "retention_files_unchanged": true,
+      "elapsed_ms": 1.77,
+      "response": {
+        "detail": [
+          {
+            "type": "extra_forbidden",
+            "loc": [
+              "body",
+              "extra"
+            ],
+            "msg": "Extra inputs are not permitted",
+            "input": 1
+          }
+        ]
+      }
+    },
+    {
+      "case": "Non-boolean save",
+      "expected": "save_report",
+      "http": 422,
+      "passed": true,
+      "retention_files_unchanged": true,
+      "elapsed_ms": 1.68,
+      "response": {
+        "detail": [
+          {
+            "type": "bool_type",
+            "loc": [
+              "body",
+              "save_report"
+            ],
+            "msg": "Input should be a valid boolean",
+            "input": "false"
+          }
+        ]
+      }
+    },
+    {
+      "case": "Negative monthly charge",
+      "expected": "MonthlyCharges",
+      "http": 422,
+      "passed": true,
+      "retention_files_unchanged": true,
+      "elapsed_ms": 1.66,
+      "response": {
+        "detail": [
+          {
+            "type": "greater_than_equal",
+            "loc": [
+              "body",
+              "customer",
+              "MonthlyCharges"
+            ],
+            "msg": "Input should be greater than or equal to 0",
+            "input": -50,
+            "ctx": {
+              "ge": 0.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "case": "Prediction only",
+      "expected": "prediction",
+      "http": 200,
+      "passed": false,
+      "retention_files_unchanged": true,
+      "elapsed_ms": 1301.66,
+      "response": {
+        "created_utc": "2026-12-19T10:36:30.614522+00:00",
+        "intent": "retention",
+        "planner_model": "openai/gpt-oss-120b",
+        "tools": [
+          "prediction",
+          "retrieval"
+        ],
+        "report_file": null,
+        "prediction": {
+          "model": "XGBoost",
+          "model_version": "1.0.0",
+          "churn_probability": 0.658578,
+          "decision_threshold": 0.34,
+          "predicted_churn": true,
+          "predicted_outcome": "Churn",
+          "baseline_probability": 0.263283,
+          "baseline_log_odds": -1.028973,
+          "contribution_unit": "log_odds",
+          "risk_increasing_factors": [
+            {
+              "feature": "Contract",
+              "value": "Month-to-month",
+              "shap_contribution": 0.64716
+            },
+            {
+              "feature": "InternetService",
+              "value": "Fiber optic",
+              "shap_contribution": 0.286846
+            },
+            {
+              "feature": "OnlineSecurity",
+              "value": "No",
+              "shap_contribution": 0.18438
+            },
+            {
+              "feature": "MultipleLines",
+              "value": "Yes",
+              "shap_contribution": 0.149355
+            },
+            {
+              "feature": "TechSupport",
+              "value": "No",
+              "shap_contribution": 0.124034
+            }
+          ],
+          "risk_reducing_factors": [
+            {
+              "feature": "PaymentMethod",
+              "value": "Credit card (automatic)",
+              "shap_contribution": -0.177095
+            },
+            {
+              "feature": "StreamingServices",
+              "value": 1,
+              "shap_contribution": -0.031308
+            },
+            {
+              "feature": "StreamingTV",
+              "value": "No",
+              "shap_contribution": -0.022587
+            },
+            {
+              "feature": "AutoPayment",
+              "value": 1,
+              "shap_contribution": -0.017343
+            },
+            {
+              "feature": "gender",
+              "value": "Female",
+              "shap_contribution": -0.007668
+            }
+          ],
+          "remaining_shap_contribution": 0.550161
+        },
+        "topic": "contract",
+        "evidence_question": "What are the alternatives to cancelling AT&T internet service?",
+        "evidence_status": "answered",
+        "evidence": "Instead of canceling, you can move your AT&T Internet service to a new address, change to a different service plan, temporarily suspend the service, or transfer billing responsibility to another party.",
+        "citations": [
+          {
+            "chunk_id": "DOC08_CH02",
+            "title": "Cancel Your Internet or U-verse TV Service",
+            "section": "Alternatives to cancelling AT&T Internet",
+            "source_url": "https://www.att.com/support/article/my-account/KM1009500/"
+          }
+        ],
+        "rationale": "Contract increased the model score. This association does not establish causation.",
+        "status": "completed",
+        "answer": "Estimated churn probability 65.86% at a 34% threshold. Model outcome: Churn. Prioritise a voluntary review. Ask whether moving, suspending or changing service would meet the customer's needs.",
+        "scope": "AT&T documentation is illustrative. Confirm provider and eligibility."
+      }
+    },
+    {
+      "case": "Knowledge only",
+      "expected": "knowledge",
+      "http": 422,
+      "passed": false,
+      "retention_files_unchanged": true,
+      "elapsed_ms": 512.87,
+      "response": {
+        "detail": "Provide a valid customer profile for this request."
+      }
+    },
+    {
+      "case": "Low risk",
+      "expected": "retention",
+      "http": 200,
+      "passed": true,
+      "retention_files_unchanged": true,
+      "elapsed_ms": 1096.87,
+      "response": {
+        "created_utc": "2026-12-19T10:37:04.518677+00:00",
+        "intent": "retention",
+        "planner_model": "openai/gpt-oss-120b",
+        "tools": [
+          "prediction",
+          "retrieval"
+        ],
+        "report_file": null,
+        "prediction": {
+          "model": "XGBoost",
+          "model_version": "1.0.0",
+          "churn_probability": 0.015984,
+          "decision_threshold": 0.34,
+          "predicted_churn": false,
+          "predicted_outcome": "Retained",
+          "baseline_probability": 0.263283,
+          "baseline_log_odds": -1.028973,
+          "contribution_unit": "log_odds",
+          "risk_increasing_factors": [
+            {
+              "feature": "SupportServices",
+              "value": 0,
+              "shap_contribution": 0.033044
+            },
+            {
+              "feature": "Dependents",
+              "value": "No",
+              "shap_contribution": 0.023941
+            },
+            {
+              "feature": "AutoPayment",
+              "value": 0,
+              "shap_contribution": 0.005564
+            }
+          ],
+          "risk_reducing_factors": [
+            {
+              "feature": "Contract",
+              "value": "Two year",
+              "shap_contribution": -1.318345
+            },
+            {
+              "feature": "OnlineSecurity",
+              "value": "No internet service",
+              "shap_contribution": -0.268369
+            },
+            {
+              "feature": "TechSupport",
+              "value": "No internet service",
+              "shap_contribution": -0.255666
+            },
+            {
+              "feature": "MonthlyCharges",
+              "value": 19.75,
+              "shap_contribution": -0.248913
+            },
+            {
+              "feature": "InternetService",
+              "value": "No",
+              "shap_contribution": -0.155761
+            }
+          ],
+          "remaining_shap_contribution": -0.906598
+        },
+        "topic": "payment",
+        "evidence_question": "Which payment methods can I use to set up AutoPay?",
+        "evidence_status": "answered",
+        "evidence": "You can set up AutoPay using a bank account, a debit card, or a credit card.",
+        "citations": [
+          {
+            "chunk_id": "DOC01_CH01",
+            "title": "Sign up for and Manage AutoPay",
+            "section": "Set up AutoPay",
+            "source_url": "https://www.att.com/support/article/my-account/KM1009352/"
+          }
+        ],
+        "rationale": "AutoPayment increased the model score. This association does not establish causation.",
+        "status": "completed",
+        "answer": "Estimated churn probability 1.60% at a 34% threshold. Model outcome: Retained. Use routine support without sales pressure. Ask whether the customer wants to review optional payment methods.",
+        "scope": "AT&T documentation is illustrative. Confirm provider and eligibility."
+      }
+    },
+    {
+      "case": "Missing profile",
+      "expected": "Provide a valid customer profile",
+      "http": 422,
+      "passed": true,
+      "retention_files_unchanged": true,
+      "elapsed_ms": 654.21,
+      "response": {
+        "detail": "Provide a valid customer profile for this request."
+      }
+    },
+    {
+      "case": "Unrelated task",
+      "expected": "Request outside",
+      "http": 422,
+      "passed": false,
+      "retention_files_unchanged": true,
+      "elapsed_ms": 671.47,
+      "response": {
+        "detail": "Provide a valid customer profile for this request."
+      }
+    }
+  ]
+}

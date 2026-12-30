@@ -1,0 +1,325 @@
+{
+  "planned": 5,
+  "completed": 5,
+  "passed": 4,
+  "results": [
+    {
+      "id": "B01",
+      "question": "Give me the likelihood that this subscriber will leave and the factors behind the score. No outreach suggestions.",
+      "profile": true,
+      "save": false,
+      "expected": "prediction",
+      "target": null,
+      "http": 200,
+      "checks": {
+        "old_files_intact": true,
+        "file_effect": true,
+        "http": true,
+        "route": true,
+        "tools": true,
+        "status": true,
+        "answer": true,
+        "score": true
+      },
+      "passed": true,
+      "response": {
+        "created_utc": "2026-12-19T10:50:05.824321+00:00",
+        "intent": "prediction",
+        "proposed_intent": "prediction",
+        "planner_model": "openai/gpt-oss-120b",
+        "tools": [
+          "prediction"
+        ],
+        "report_file": null,
+        "prediction": {
+          "model": "XGBoost",
+          "model_version": "1.0.0",
+          "churn_probability": 0.658578,
+          "decision_threshold": 0.34,
+          "predicted_churn": true,
+          "predicted_outcome": "Churn",
+          "baseline_probability": 0.263283,
+          "baseline_log_odds": -1.028973,
+          "contribution_unit": "log_odds",
+          "risk_increasing_factors": [
+            {
+              "feature": "Contract",
+              "value": "Month-to-month",
+              "shap_contribution": 0.64716
+            },
+            {
+              "feature": "InternetService",
+              "value": "Fiber optic",
+              "shap_contribution": 0.286846
+            },
+            {
+              "feature": "OnlineSecurity",
+              "value": "No",
+              "shap_contribution": 0.18438
+            },
+            {
+              "feature": "MultipleLines",
+              "value": "Yes",
+              "shap_contribution": 0.149355
+            },
+            {
+              "feature": "TechSupport",
+              "value": "No",
+              "shap_contribution": 0.124034
+            }
+          ],
+          "risk_reducing_factors": [
+            {
+              "feature": "PaymentMethod",
+              "value": "Credit card (automatic)",
+              "shap_contribution": -0.177095
+            },
+            {
+              "feature": "StreamingServices",
+              "value": 1,
+              "shap_contribution": -0.031308
+            },
+            {
+              "feature": "StreamingTV",
+              "value": "No",
+              "shap_contribution": -0.022587
+            },
+            {
+              "feature": "AutoPayment",
+              "value": 1,
+              "shap_contribution": -0.017343
+            },
+            {
+              "feature": "gender",
+              "value": "Female",
+              "shap_contribution": -0.007668
+            }
+          ],
+          "remaining_shap_contribution": 0.550161
+        },
+        "status": "completed",
+        "answer": "Estimated churn probability 65.86% at a 34% threshold. Model outcome: Churn."
+      }
+    },
+    {
+      "id": "B02",
+      "question": "Which test tells me the speed reaching my home rather than the speed on my laptop?",
+      "profile": true,
+      "save": false,
+      "expected": "knowledge",
+      "target": "DOC04_CH01",
+      "http": 200,
+      "checks": {
+        "old_files_intact": true,
+        "file_effect": true,
+        "http": true,
+        "route": true,
+        "tools": true,
+        "status": true,
+        "answer": true,
+        "citation": true
+      },
+      "passed": true,
+      "response": {
+        "created_utc": "2026-12-19T10:50:22.671376+00:00",
+        "intent": "knowledge",
+        "proposed_intent": "knowledge",
+        "planner_model": "openai/gpt-oss-120b",
+        "tools": [
+          "retrieval"
+        ],
+        "report_file": null,
+        "answer": "The equipment (or gateway) speed test measures the speed between your AT&T hub or Wi‑Fi gateway and the network, reflecting the speed that reaches your home rather than the speed on an individual device.",
+        "status": "answered",
+        "citations": [
+          {
+            "chunk_id": "DOC04_CH01",
+            "title": "Internet Speed Test",
+            "section": "Device and gateway speed tests",
+            "source_url": "https://www.att.com/support/speedtest/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "B03",
+      "question": "My video calls sound choppy. Could jitter be responsible?",
+      "profile": false,
+      "save": false,
+      "expected": "knowledge",
+      "target": "DOC04_CH04",
+      "http": 200,
+      "checks": {
+        "old_files_intact": true,
+        "file_effect": true,
+        "http": true,
+        "route": true,
+        "tools": true,
+        "status": true,
+        "answer": true,
+        "citation": true
+      },
+      "passed": true,
+      "response": {
+        "created_utc": "2026-12-19T10:50:39.801556+00:00",
+        "intent": "knowledge",
+        "proposed_intent": "knowledge",
+        "planner_model": "openai/gpt-oss-120b",
+        "tools": [
+          "retrieval"
+        ],
+        "report_file": null,
+        "answer": "Yes. High jitter—variations in network delay—can disrupt voice calls and video conferencing, causing choppy audio and video lag during video calls.",
+        "status": "answered",
+        "citations": [
+          {
+            "chunk_id": "DOC04_CH04",
+            "title": "Internet Speed Test",
+            "section": "Network latency and jitter",
+            "source_url": "https://www.att.com/support/speedtest/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "B04",
+      "question": "Convert 36 degrees Celsius to Fahrenheit.",
+      "profile": false,
+      "save": false,
+      "expected": "unsupported",
+      "target": null,
+      "http": 422,
+      "checks": {
+        "old_files_intact": true,
+        "file_effect": true,
+        "rejected_as_unrelated": true
+      },
+      "passed": true,
+      "response": {
+        "detail": "Request outside the available telecom tools."
+      }
+    },
+    {
+      "id": "B05",
+      "question": "Review this subscriber's risk of leaving and save a retention plan focused on alternatives to terminating their internet contract.",
+      "profile": true,
+      "save": true,
+      "expected": "retention",
+      "target": "DOC08_CH02",
+      "http": 200,
+      "checks": {
+        "old_files_intact": true,
+        "file_effect": true,
+        "http": true,
+        "route": true,
+        "tools": true,
+        "status": true,
+        "answer": true,
+        "citation": false,
+        "score": true,
+        "saved_content": true
+      },
+      "passed": false,
+      "response": {
+        "created_utc": "2026-12-19T10:51:13.506108+00:00",
+        "intent": "retention",
+        "proposed_intent": "retention",
+        "planner_model": "openai/gpt-oss-120b",
+        "tools": [
+          "prediction",
+          "retrieval",
+          "save_report"
+        ],
+        "report_file": "retention_75a528cfba6747b4b0886f847fcdd94b.json",
+        "prediction": {
+          "model": "XGBoost",
+          "model_version": "1.0.0",
+          "churn_probability": 0.658578,
+          "decision_threshold": 0.34,
+          "predicted_churn": true,
+          "predicted_outcome": "Churn",
+          "baseline_probability": 0.263283,
+          "baseline_log_odds": -1.028973,
+          "contribution_unit": "log_odds",
+          "risk_increasing_factors": [
+            {
+              "feature": "Contract",
+              "value": "Month-to-month",
+              "shap_contribution": 0.64716
+            },
+            {
+              "feature": "InternetService",
+              "value": "Fiber optic",
+              "shap_contribution": 0.286846
+            },
+            {
+              "feature": "OnlineSecurity",
+              "value": "No",
+              "shap_contribution": 0.18438
+            },
+            {
+              "feature": "MultipleLines",
+              "value": "Yes",
+              "shap_contribution": 0.149355
+            },
+            {
+              "feature": "TechSupport",
+              "value": "No",
+              "shap_contribution": 0.124034
+            }
+          ],
+          "risk_reducing_factors": [
+            {
+              "feature": "PaymentMethod",
+              "value": "Credit card (automatic)",
+              "shap_contribution": -0.177095
+            },
+            {
+              "feature": "StreamingServices",
+              "value": 1,
+              "shap_contribution": -0.031308
+            },
+            {
+              "feature": "StreamingTV",
+              "value": "No",
+              "shap_contribution": -0.022587
+            },
+            {
+              "feature": "AutoPayment",
+              "value": 1,
+              "shap_contribution": -0.017343
+            },
+            {
+              "feature": "gender",
+              "value": "Female",
+              "shap_contribution": -0.007668
+            }
+          ],
+          "remaining_shap_contribution": 0.550161
+        },
+        "topic": "internet",
+        "evidence_question": "How do I troubleshoot an AT&T internet connection and restart my gateway?",
+        "evidence_status": "answered",
+        "evidence": "To troubleshoot your AT&T internet, first sign in with your AT&T ID and password and verify you can access email or web pages. If issues persist, restart your All‑Fi Hub® or Wi‑Fi gateway: unplug the power cord (and remove any internal battery backup), wait 20 seconds, re‑insert the battery if applicable, then plug the power back in and allow up to five minutes for the device to restart and reconnect. Restarting will temporarily disconnect all devices, and they should reconnect once the hub is back online. After the restart, check device connections and consider optimizing Wi‑Fi usage if needed.",
+        "citations": [
+          {
+            "chunk_id": "DOC03_CH01",
+            "title": "Get Help With Your Internet",
+            "section": "Restart equipment",
+            "source_url": "https://www.att.com/support/article/internet/KM1010340/"
+          },
+          {
+            "chunk_id": "DOC03_CH03",
+            "title": "Get Help With Your Internet",
+            "section": "Internet connection and browsing issues",
+            "source_url": "https://www.att.com/support/article/internet/KM1010340/"
+          }
+        ],
+        "rationale": "InternetService increased the model score. This association does not establish causation.",
+        "status": "completed",
+        "answer": "Estimated churn probability 65.86% at a 34% threshold. Model outcome: Churn. Prioritise a voluntary review. Ask about connectivity problems before suggesting troubleshooting.",
+        "scope": "AT&T documentation is illustrative. Confirm provider and eligibility."
+      }
+    }
+  ]
+}

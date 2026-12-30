@@ -1,0 +1,14 @@
+FROM python:3.13-slim-bookworm
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+
+WORKDIR /app
+COPY requirements.txt /opt/churnguard/frontend-requirements.txt
+RUN --mount=type=cache,target=/root/.cache/pip python -m pip install --disable-pip-version-check --timeout 120 --retries 4 --only-binary=:all: -r /opt/churnguard/frontend-requirements.txt
+RUN python -m pip check && python -c "import streamlit, plotly, httpx, dotenv"
+RUN useradd -m -u 10001 appuser
+COPY --chown=appuser:appuser app/ /app/
+WORKDIR /app/frontend
+USER appuser
+RUN python -c "import scoring, knowledge, retention_ui, explain, cg_api"
+EXPOSE 8501
+CMD ["python","-m","streamlit","run","app.py","--server.address=0.0.0.0","--server.port=8501","--server.headless=true","--browser.gatherUsageStats=false"]

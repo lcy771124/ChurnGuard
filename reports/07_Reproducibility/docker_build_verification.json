@@ -1,0 +1,18 @@
+{
+  "backend": {
+    "image": "churnguard-backend:verify-20261221_101520",
+    "image_id": "sha256:af271c23213edf4f3ff8cb54be638435812a4dc0e0ac631a9ad98da072f8fe24",
+    "platform": "linux/amd64",
+    "size_mb": 1562.56,
+    "build_seconds": 170.03,
+    "build_success": true
+  },
+  "frontend": {
+    "image": "churnguard-frontend:verify-20261221_101520",
+    "image_id": "sha256:ed07ccc9229ee1fd07cbcd47d6149f896b598986db19cd184957facf3b2b5a91",
+    "platform": "linux/amd64",
+    "size_mb": 855.83,
+    "build_seconds": 92.18,
+    "build_success": true
+  }
+}

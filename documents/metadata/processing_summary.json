@@ -1,0 +1,74 @@
+[
+    {
+        "document_id": "DOC01",
+        "title": "Sign up for and Manage AutoPay",
+        "original_words": 341,
+        "cleaned_words": 308,
+        "chunks": 3,
+        "source_url": "https://www.att.com/support/article/my-account/KM1009352/"
+    },
+    {
+        "document_id": "DOC02",
+        "title": "Sign up for and Manage Paperless Billing",
+        "original_words": 226,
+        "cleaned_words": 215,
+        "chunks": 3,
+        "source_url": "https://www.att.com/support/article/my-account/KM1009261/"
+    },
+    {
+        "document_id": "DOC03",
+        "title": "Get Help With Your Internet",
+        "original_words": 273,
+        "cleaned_words": 264,
+        "chunks": 3,
+        "source_url": "https://www.att.com/support/article/internet/KM1010340/"
+    },
+    {
+        "document_id": "DOC04",
+        "title": "Internet Speed Test",
+        "original_words": 464,
+        "cleaned_words": 304,
+        "chunks": 4,
+        "source_url": "https://www.att.com/support/speedtest/"
+    },
+    {
+        "document_id": "DOC05",
+        "title": "Understand Your First AT&T Bill",
+        "original_words": 342,
+        "cleaned_words": 314,
+        "chunks": 3,
+        "source_url": "https://www.att.com/support/article/my-account/KM1009257/"
+    },
+    {
+        "document_id": "DOC06",
+        "title": "Change Your AT&T Service",
+        "original_words": 156,
+        "cleaned_words": 136,
+        "chunks": 2,
+        "source_url": "https://www.att.com/support/article/my-account/KM1010033/"
+    },
+    {
+        "document_id": "DOC07",
+        "title": "Learn About AT&T ActiveArmor Internet Security",
+        "original_words": 330,
+        "cleaned_words": 328,
+        "chunks": 4,
+        "source_url": "https://www.att.com/support/article/internet/KM1399140/"
+    },
+    {
+        "document_id": "DOC08",
+        "title": "Cancel Your Internet or U-verse TV Service",
+        "original_words": 275,
+        "cleaned_words": 271,
+        "chunks": 4,
+        "source_url": "https://www.att.com/support/article/my-account/KM1009500/"
+    },
+    {
+        "document_id": "DOC09",
+        "title": "Check for Outages in Your Area",
+        "original_words": 68,
+        "cleaned_words": 40,
+        "chunks": 1,
+        "source_url": "https://www.att.com/support/article/wireless/KM1010401/"
+    }
+]

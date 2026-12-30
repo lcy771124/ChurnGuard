@@ -1,0 +1,64 @@
+{
+  "project": "ChurnGuard",
+  "version": "1.0.0",
+  "environment": "churnguard-verify",
+  "validation_type": "Independent restart persistence",
+  "timestamp_utc": "2026-12-21T03:46:27.494855+00:00",
+  "database_records": {
+    "predictions": {
+      "before": 7,
+      "after": 7,
+      "identical_ids": true
+    },
+    "qa_history": {
+      "before": 1,
+      "after": 1,
+      "identical_ids": true
+    },
+    "agent_history": {
+      "before": 1,
+      "after": 1,
+      "identical_ids": true
+    },
+    "retention_reports": {
+      "before": 1,
+      "after": 1,
+      "identical_ids": true
+    }
+  },
+  "high_risk_predictions": 5,
+  "reports": [
+    {
+      "filename": "retention_e662d32782cf438098a42692126907a9.json",
+      "size_bytes": 1570,
+      "sha256": "eeb9dad31fea1ccc13ad99b52bc09ea84efe76711a183b4e8b02d2e8702a5a1e",
+      "valid_json": true,
+      "nonempty_object": true
+    }
+  ],
+  "checks": {
+    "database_predictions": true,
+    "database_qa_history": true,
+    "database_agent_history": true,
+    "database_retention_reports": true,
+    "prediction_distribution": true,
+    "report_count": true,
+    "report_integrity": true,
+    "mounts_backend": true,
+    "mounts_mongodb": true,
+    "health_status": true,
+    "health_model_loaded": true,
+    "health_model_name": true,
+    "health_model_version": true,
+    "health_decision_threshold": true,
+    "health_integrity_verified": true,
+    "health_database_ready": true,
+    "health_rag_ready": true,
+    "health_knowledge_chunks": true,
+    "frontend_health": true
+  },
+  "total_checks": 19,
+  "passed_checks": 19,
+  "failed_checks": 0,
+  "passed": true
+}

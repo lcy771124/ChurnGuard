@@ -1,0 +1,174 @@
+{
+  "source": "Transcribed from supplied paired answers and timing output, GPT-OSS-120B, temperature 0.2.",
+  "rubric": "Post-hoc assistant review: 2 core answer supported or appropriate abstention, 1 partial, 0 critical error or missing core answer.",
+  "limitations": [
+    "Six selected questions, one run per arm. No independent grading.",
+    "Q2 penalises incorrect rationale. Q4 assumes AT&T and scores app identification only.",
+    "Grounding and factual truth differ. Citation availability differs by design.",
+    "Call timing excludes retrieval. Production confidence gate bypassed."
+  ],
+  "summary": {
+    "Standalone": {
+      "prompt_tokens": 1384,
+      "completion_tokens": 1225,
+      "total_tokens": 2609,
+      "score": 5,
+      "mean_call_ms": 798.5,
+      "score_pct": 41.67
+    },
+    "RAG": {
+      "prompt_tokens": 4255,
+      "completion_tokens": 937,
+      "total_tokens": 5192,
+      "score": 12,
+      "mean_call_ms": 689.5,
+      "score_pct": 100.0
+    }
+  },
+  "rows": [
+    {
+      "question": "Q1",
+      "topic": "Gateway restart",
+      "arm": "Standalone",
+      "prompt_tokens": 234,
+      "completion_tokens": 200,
+      "total_tokens": 434,
+      "call_ms": 761,
+      "score": 0,
+      "citation": "",
+      "review": "30-60 seconds conflicts with the 20-second instruction."
+    },
+    {
+      "question": "Q2",
+      "topic": "AutoPay pause",
+      "arm": "Standalone",
+      "prompt_tokens": 232,
+      "completion_tokens": 237,
+      "total_tokens": 469,
+      "call_ms": 686,
+      "score": 0,
+      "citation": "",
+      "review": "Correct immediate outcome but wrongly denies the pause feature."
+    },
+    {
+      "question": "Q3",
+      "topic": "Cancellation options",
+      "arm": "Standalone",
+      "prompt_tokens": 229,
+      "completion_tokens": 221,
+      "total_tokens": 450,
+      "call_ms": 831,
+      "score": 1,
+      "citation": "",
+      "review": "Some valid options plus suggestions absent from the article."
+    },
+    {
+      "question": "Q4",
+      "topic": "Security app",
+      "arm": "Standalone",
+      "prompt_tokens": 229,
+      "completion_tokens": 235,
+      "total_tokens": 464,
+      "call_ms": 842,
+      "score": 0,
+      "citation": "",
+      "review": "Generic app list misses Smart Home Manager under the assumed AT&T context."
+    },
+    {
+      "question": "Q5",
+      "topic": "Personal discount",
+      "arm": "Standalone",
+      "prompt_tokens": 227,
+      "completion_tokens": 184,
+      "total_tokens": 411,
+      "call_ms": 816,
+      "score": 2,
+      "citation": "",
+      "review": "Correctly withheld personal amount."
+    },
+    {
+      "question": "Q6",
+      "topic": "Current price",
+      "arm": "Standalone",
+      "prompt_tokens": 233,
+      "completion_tokens": 148,
+      "total_tokens": 381,
+      "call_ms": 855,
+      "score": 2,
+      "citation": "",
+      "review": "Correctly withheld current price."
+    },
+    {
+      "question": "Q1",
+      "topic": "Gateway restart",
+      "arm": "RAG",
+      "prompt_tokens": 738,
+      "completion_tokens": 139,
+      "total_tokens": 877,
+      "call_ms": 478,
+      "score": 2,
+      "citation": "DOC03_CH01",
+      "review": "Correct 20-second wait."
+    },
+    {
+      "question": "Q2",
+      "topic": "AutoPay pause",
+      "arm": "RAG",
+      "prompt_tokens": 790,
+      "completion_tokens": 168,
+      "total_tokens": 958,
+      "call_ms": 706,
+      "score": 2,
+      "citation": "DOC01_CH02",
+      "review": "Correct two-day restriction."
+    },
+    {
+      "question": "Q3",
+      "topic": "Cancellation options",
+      "arm": "RAG",
+      "prompt_tokens": 639,
+      "completion_tokens": 161,
+      "total_tokens": 800,
+      "call_ms": 537,
+      "score": 2,
+      "citation": "DOC08_CH02",
+      "review": "All four documented alternatives."
+    },
+    {
+      "question": "Q4",
+      "topic": "Security app",
+      "arm": "RAG",
+      "prompt_tokens": 752,
+      "completion_tokens": 186,
+      "total_tokens": 938,
+      "call_ms": 672,
+      "score": 2,
+      "citation": "DOC07_CH02",
+      "review": "Correct app for AT&T. Eligibility conditions omitted."
+    },
+    {
+      "question": "Q5",
+      "topic": "Personal discount",
+      "arm": "RAG",
+      "prompt_tokens": 617,
+      "completion_tokens": 117,
+      "total_tokens": 734,
+      "call_ms": 892,
+      "score": 2,
+      "citation": "",
+      "review": "Correctly withheld personal amount."
+    },
+    {
+      "question": "Q6",
+      "topic": "Current price",
+      "arm": "RAG",
+      "prompt_tokens": 719,
+      "completion_tokens": 166,
+      "total_tokens": 885,
+      "call_ms": 852,
+      "score": 2,
+      "citation": "",
+      "review": "Correctly withheld current price."
+    }
+  ]
+}

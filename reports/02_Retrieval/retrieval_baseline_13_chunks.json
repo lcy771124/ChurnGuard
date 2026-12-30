@@ -1,0 +1,187 @@
+{
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "collection_name": "churnguard_knowledge",
+    "available_chunks": 13,
+    "evaluation_queries": 5,
+    "top_k": 3,
+    "top_1_accuracy": 1.0,
+    "hit_rate_at_3": 1.0,
+    "mrr_at_3": 1.0,
+    "results": [
+        {
+            "query_id": "Q01",
+            "question": "How can I temporarily pause automatic payments?",
+            "expected_chunk": "DOC01_CH02",
+            "retrieved_chunks": [
+                {
+                    "rank": 1,
+                    "chunk_id": "DOC01_CH02",
+                    "section": "Pause AutoPay",
+                    "score": 0.8265333068135797,
+                    "source_url": "https://www.att.com/support/article/my-account/KM1009352/",
+                    "text": "Sign up for and Manage AutoPay\nPause AutoPay\n\nYou can pause AutoPay for a month, but you still have to pay your bill by the due date. AutoPay will resume as usual the next month. Here’s how to pause:\n\nSelect the account you want to pause AutoPay, if you have more than one.\n\nSelect Pause AutoPay and follow the prompts.\n\nRepeat these steps to pause AutoPay for another AT&T service.\n\nHeads up: You can’t pause AutoPay if:\n\nYour account doesn’t have a balance.\n\nYour scheduled payment is within the next two days.\n\nIt’s required by your service or credit status.\n\nIf you pause AutoPay for more than one month, AutoPay and any AutoPay discounts may be removed from your account."
+                },
+                {
+                    "rank": 2,
+                    "chunk_id": "DOC01_CH03",
+                    "section": "Stop AutoPay",
+                    "score": 0.7622403391699977,
+                    "source_url": "https://www.att.com/support/article/my-account/KM1009352/",
+                    "text": "Sign up for and Manage AutoPay\nStop AutoPay\n\nYou can stop AutoPay and pay your bill yourself. If you want to get a paper bill in the mail, you’ll also have to cancel paperless billing. You can’t discontinue AutoPay if your service or credit status requires automatic payments.\n\nSelect the account you want to stop, if you have more than one.\n\nToggle AutoPay Off.\n\nRepeat these steps to stop AutoPay for another AT&T service.\n\nFYI: Removing AutoPay also removes any associated discounts. You'll get a late charge if you don't pay your bill in full by the due date."
+                },
+                {
+                    "rank": 3,
+                    "chunk_id": "DOC01_CH01",
+                    "section": "Set up AutoPay",
+                    "score": 0.6784785315992778,
+                    "source_url": "https://www.att.com/support/article/my-account/KM1009352/",
+                    "text": "Sign up for and Manage AutoPay\nSet up AutoPay\n\nYou can use your bank account, debit card, or credit card to sign up for AutoPay.\n\nGo to AutoPay. Sign in, if asked.\n\nSelect the account you want to sign up, if you have more than one.\n\nToggle AutoPay On.\n\nFollow the prompts to finish signing up. Repeat these steps for each account you want to pay automatically.\n\nAutoPay methods using a credit card will have an earlier draft date. If you use a debit card or bank account, it will draft closer to your bill due date."
+                }
+            ],
+            "expected_chunk_rank": 1,
+            "top_1_hit": true,
+            "top_3_hit": true,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "query_id": "Q02",
+            "question": "How can I update my billing email address?",
+            "expected_chunk": "DOC02_CH02",
+            "retrieved_chunks": [
+                {
+                    "rank": 1,
+                    "chunk_id": "DOC02_CH02",
+                    "section": "Update billing email address",
+                    "score": 0.8347407206740493,
+                    "source_url": "https://www.att.com/support/article/my-account/KM1009261/",
+                    "text": "Sign up for and Manage Paperless Billing\nUpdate billing email address\n\nGo to your account profile. Sign in, if asked.\n\nSelect Account info and confirm the account you're updating. Select Switch to choose a different service.\n\nChoose Edit for your Email.\n\nFollow the prompts to update your email and then select Save.\n\nCheck your email inbox to verify your email address and finish updating your paperless billing details. Don't see an email? Make sure you check your spam or junk folder."
+                },
+                {
+                    "rank": 2,
+                    "chunk_id": "DOC02_CH01",
+                    "section": "Manage paperless settings",
+                    "score": 0.7624297994503502,
+                    "source_url": "https://www.att.com/support/article/my-account/KM1009261/",
+                    "text": "Sign up for and Manage Paperless Billing\nManage paperless settings\n\nGo to paperless billing. Sign in, if asked.\n\nConfirm the account you’re updating. Choose the account you want to manage, if you have more than one.\n\nSelect Change, then choose Keep paperless billing or Cancel paperless billing.\n\nFollow the prompts, verify your email address, and finish signing up. Don't see an email? Make sure you check your spam or junk folders.\n\nRepeat these steps for each account you want to update.\n\nFYI: You can't change paperless billing to paper bills with certain services, or if your credit status requires it. If you stop paperless billing, you'll start getting your monthly bill through U.S. mail within two billing periods."
+                },
+                {
+                    "rank": 3,
+                    "chunk_id": "DOC01_CH01",
+                    "section": "Set up AutoPay",
+                    "score": 0.612842741506955,
+                    "source_url": "https://www.att.com/support/article/my-account/KM1009352/",
+                    "text": "Sign up for and Manage AutoPay\nSet up AutoPay\n\nYou can use your bank account, debit card, or credit card to sign up for AutoPay.\n\nGo to AutoPay. Sign in, if asked.\n\nSelect the account you want to sign up, if you have more than one.\n\nToggle AutoPay On.\n\nFollow the prompts to finish signing up. Repeat these steps for each account you want to pay automatically.\n\nAutoPay methods using a credit card will have an earlier draft date. If you use a debit card or bank account, it will draft closer to your bill due date."
+                }
+            ],
+            "expected_chunk_rank": 1,
+            "top_1_hit": true,
+            "top_3_hit": true,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "query_id": "Q03",
+            "question": "How do I restart my Wi-Fi gateway?",
+            "expected_chunk": "DOC03_CH01",
+            "retrieved_chunks": [
+                {
+                    "rank": 1,
+                    "chunk_id": "DOC03_CH01",
+                    "section": "Restart equipment",
+                    "score": 0.8154336742991205,
+                    "source_url": "https://www.att.com/support/article/internet/KM1010340/",
+                    "text": "Get Help With Your Internet\nRestart equipment\n\nYou can fix many common internet issues by restarting your All-Fi Hub® or Wi-Fi gateway.\n\nUnplug the power cord from the back of your device and the wall. (If you have an internal battery backup, remove it.)\n\nWait 20 seconds. Put the internal battery back in, if applicable.\n\nPlug the power cord back in and wait for the hub or gateway to restart. This may take up to five minutes.\n\nImportant: When you restart your hub or gateway, it will disconnect all devices from the internet or Wi-Fi®. It may take up to five minutes for it to come back online and your devices to reconnect."
+                },
+                {
+                    "rank": 2,
+                    "chunk_id": "DOC03_CH03",
+                    "section": "Internet connection and browsing issues",
+                    "score": 0.6704984038077314,
+                    "source_url": "https://www.att.com/support/article/internet/KM1010340/",
+                    "text": "Get Help With Your Internet\nInternet connection and browsing issues\n\nHaving trouble checking your email online or going to your favorite web pages? We can help. Have your AT&T ID and password handy to sign in. Fix slow browsing issues\n\nIf you have a new device or just need your Wi-Fi info, we can help:\n\nFind your Wi-Fi info\n\nConnect devices to your home Wi-Fi\n\nStreaming video? Listening to your favorite tunes? Each connected device in your home uses your internet and affects its speed. Optimize your connection"
+                },
+                {
+                    "rank": 3,
+                    "chunk_id": "DOC03_CH02",
+                    "section": "Equipment status and service outages",
+                    "score": 0.6125426398524227,
+                    "source_url": "https://www.att.com/support/article/internet/KM1010340/",
+                    "text": "Get Help With Your Internet\nEquipment status and service outages\n\nThe status lights on your device give you valuable info about your internet status.\n\nLearn what your Wi-Fi gateway lights mean\n\nLearn what your All-Fi Hub lights mean\n\nSometimes widespread issues affect entire areas. Find out if there’s a wireless or internet outage affecting your service. Check for outages\n\nFYI: Look for wireless outages if you have Internet Air."
+                }
+            ],
+            "expected_chunk_rank": 1,
+            "top_1_hit": true,
+            "top_3_hit": true,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "query_id": "Q04",
+            "question": "What is the difference between download and upload speeds?",
+            "expected_chunk": "DOC04_CH02",
+            "retrieved_chunks": [
+                {
+                    "rank": 1,
+                    "chunk_id": "DOC04_CH02",
+                    "section": "Download and upload speeds",
+                    "score": 0.8529839184775271,
+                    "source_url": "https://www.att.com/support/speedtest/",
+                    "text": "Internet Speed Test\nDownload and upload speeds\n\nDownload speeds show how quickly data travels from the internet to your device. A higher download speed means you can stream videos, post images, download files, or access websites faster.\n\nUpload speeds reflect how fast data travels from your device to the internet. A higher upload speed means you can post images or files to social media or other sites faster."
+                },
+                {
+                    "rank": 2,
+                    "chunk_id": "DOC04_CH03",
+                    "section": "Factors affecting internet speed",
+                    "score": 0.6814724084268582,
+                    "source_url": "https://www.att.com/support/speedtest/",
+                    "text": "Internet Speed Test\nFactors affecting internet speed\n\nYour device speed varies. It depends on the number of devices you connect to Wi-Fi, how you use them, their age and type, and Wi-Fi signal strength.\n\nYour speed results may vary based on many things, including but not limited to:\n\nDevice or connection type\n\nNetwork congestion\n\nNumber of connected devices (Tip: Disconnect devices not in use)"
+                },
+                {
+                    "rank": 3,
+                    "chunk_id": "DOC04_CH01",
+                    "section": "Device and gateway speed tests",
+                    "score": 0.6231444232607215,
+                    "source_url": "https://www.att.com/support/speedtest/",
+                    "text": "Internet Speed Test\nDevice and gateway speed tests\n\nThe device speed test checks the speed between your smartphone, tablet, computer, or other device and the internet. You can run the test over a cellular network, a wired broadband connection, or your home Wi-Fi. The equipment speed test checks the speed between your AT&T All-Fi Hub or Wi-Fi Gateway and our network. It reflects the speed coming into your home."
+                }
+            ],
+            "expected_chunk_rank": 1,
+            "top_1_hit": true,
+            "top_3_hit": true,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "query_id": "Q05",
+            "question": "What is network jitter and how does it affect online gaming?",
+            "expected_chunk": "DOC04_CH04",
+            "retrieved_chunks": [
+                {
+                    "rank": 1,
+                    "chunk_id": "DOC04_CH04",
+                    "section": "Network latency and jitter",
+                    "score": 0.8265902891433046,
+                    "source_url": "https://www.att.com/support/speedtest/",
+                    "text": "Internet Speed Test\nNetwork latency and jitter\n\nPing, or latency, is the term used to describe the amount of time it takes for a connected device to send a message and get a response back. A shorter ping means a faster response from one connected device to another. Ping is important for things like online gaming, where quick reaction times are important.\n\nJitter is a measure of the ups and downs in the delay between sending and receiving data over a network connection. A high jitter can disrupt voice calls (VoIP), video conferencing, and online gaming. It can also lead to choppy audio, video lag, or disruptions."
+                },
+                {
+                    "rank": 2,
+                    "chunk_id": "DOC04_CH03",
+                    "section": "Factors affecting internet speed",
+                    "score": 0.6617612422362217,
+                    "source_url": "https://www.att.com/support/speedtest/",
+                    "text": "Internet Speed Test\nFactors affecting internet speed\n\nYour device speed varies. It depends on the number of devices you connect to Wi-Fi, how you use them, their age and type, and Wi-Fi signal strength.\n\nYour speed results may vary based on many things, including but not limited to:\n\nDevice or connection type\n\nNetwork congestion\n\nNumber of connected devices (Tip: Disconnect devices not in use)"
+                },
+                {
+                    "rank": 3,
+                    "chunk_id": "DOC03_CH03",
+                    "section": "Internet connection and browsing issues",
+                    "score": 0.6127354942228993,
+                    "source_url": "https://www.att.com/support/article/internet/KM1010340/",
+                    "text": "Get Help With Your Internet\nInternet connection and browsing issues\n\nHaving trouble checking your email online or going to your favorite web pages? We can help. Have your AT&T ID and password handy to sign in. Fix slow browsing issues\n\nIf you have a new device or just need your Wi-Fi info, we can help:\n\nFind your Wi-Fi info\n\nConnect devices to your home Wi-Fi\n\nStreaming video? Listening to your favorite tunes? Each connected device in your home uses your internet and affects its speed. Optimize your connection"
+                }
+            ],
+            "expected_chunk_rank": 1,
+            "top_1_hit": true,
+            "top_3_hit": true,
+            "reciprocal_rank": 1.0
+        }
+    ]
+}

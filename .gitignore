@@ -1,0 +1,47 @@
+# Local environment variables and credentials
+.env
+.env.*
+!.env.example
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Jupyter temporary checkpoints
+.ipynb_checkpoints/
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files and development backups
+*.bak
+*.tmp
+*.log
+*.swp
+
+# Runtime-generated files
+data/vector_store/.lock
+reports/retention/
+reports/api_test_report.json
+
+# Local packaging outputs
+*.zip
+*.7z
+*.tar.gz
+
+# Submitted models, embedding resources, vector data,
+# experimental reports and screenshots are intentionally retained.

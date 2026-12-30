@@ -1,0 +1,9 @@
+# ChurnGuard experimental and evaluation scripts
+-r ../backend/requirements.txt
+
+# Document collection
+beautifulsoup4==4.15.0
+requests==2.34.2
+
+# Experiment visualisation
+matplotlib==3.11.2

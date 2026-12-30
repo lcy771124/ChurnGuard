@@ -1,0 +1,20 @@
+{
+  "project": "ChurnGuard",
+  "python_version": "3.13.7",
+  "total_cells": 300,
+  "code_cells": 149,
+  "executed_code_cells": 149,
+  "error_outputs": 0,
+  "elapsed_seconds": 340.531,
+  "generated_artifacts": {
+    "data/processed/Telco-Customer-Churn-Cleaned.csv": true,
+    "models/churn_model.joblib": true,
+    "models/model_metadata.json": true,
+    "models/feature_schema.json": true,
+    "models/model_manifest.json": true,
+    "src/feature_engineering.py": true,
+    "scripts/verify_inference.py": true
+  },
+  "submission_notebook_unchanged": true,
+  "passed": true
+}

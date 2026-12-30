@@ -1,0 +1,27 @@
+{
+  "started_utc": "2026-12-20T01:58:29.042139+00:00",
+  "checks": {
+    "API and MongoDB ready": true,
+    "Local QA HTTP 200": true,
+    "Local rejection without LLM": true,
+    "Only one new QA record": true,
+    "QA stored correctly": true,
+    "Agent HTTP 200": true,
+    "Agent completed and saved": true,
+    "One new record per collection": true,
+    "Prediction matches agent": true,
+    "Grounded QA and citation": true,
+    "Agent history content": true,
+    "Report linked to agent": true,
+    "JSON and MongoDB agree": true
+  },
+  "passed": true,
+  "agent_http": 200,
+  "agent_new_records": {
+    "predictions": 1,
+    "qa_history": 1,
+    "agent_history": 1,
+    "retention_reports": 1
+  },
+  "retention_file": "retention_d4cf5d12351a490d9d9d51d14734ded8.json"
+}

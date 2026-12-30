@@ -1,0 +1,218 @@
+{
+  "project": "ChurnGuard",
+  "version": "1.0.0",
+  "services": {
+    "backend": {
+      "dockerfile": "Dockerfile.backend",
+      "dockerfile_sha256": "e7869d64c528475423243b4eb115aef09e724bebde8737dbd7545fada55cc6c5",
+      "requirements": "backend/requirements.txt",
+      "requirements_sha256": "43ec3639bf8563a25289fe4c9b9facc8dfc55100d8a31b905d7fcdcf5c72ac4b",
+      "resources": [
+        {
+          "path": "backend/__init__.py",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "backend/app/__init__.py",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "backend/app/api/__init__.py",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "backend/app/api/agent.py",
+          "sha256": "7bd9a70122ed7aa4881f496d907acc475182b07f3f897dc9f7c0fb7ec7752e42"
+        },
+        {
+          "path": "backend/app/api/history_routes.py",
+          "sha256": "154d435c3a00893d6bf55f2ffdecb780c1fc2a253f1290d66f9e977ff5d88bb2"
+        },
+        {
+          "path": "backend/app/api/prediction.py",
+          "sha256": "8d0da4ecd6cfcba943478a43ff67fc3021398878e473c25ca646c3f2491ea1ba"
+        },
+        {
+          "path": "backend/app/api/qa.py",
+          "sha256": "1c69f8829c7ae58db04c537fe763d183e30fcb89ed450c0e4f440d9154603d09"
+        },
+        {
+          "path": "backend/app/core/__init__.py",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "backend/app/core/config.py",
+          "sha256": "38ca5d97e9b3ef735025b2937cf65c7f600e261dfc8e9b6b828669bbc23a7b49"
+        },
+        {
+          "path": "backend/app/main.py",
+          "sha256": "1fc93c3000897a481aab23e618115f4ef9e4f4c6e2d8a9957af1a812ad0f9f98"
+        },
+        {
+          "path": "backend/app/rag/__init__.py",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "backend/app/rag/compare_rag.py",
+          "sha256": "6edd25bccfd416278ce37e569847befc1e20531849ee2d9a41e191c83f54df1f"
+        },
+        {
+          "path": "backend/app/rag/config.py",
+          "sha256": "23bd4c609d05d677aa160adbb6c0ee32b4f887774d67730402e0bc3dc0336a11"
+        },
+        {
+          "path": "backend/app/rag/llm_client.py",
+          "sha256": "970961a5a8ea111b08c4feecb4b5596e4e5e5e1ca422e91a9946936357f91981"
+        },
+        {
+          "path": "backend/app/rag/prompts.py",
+          "sha256": "63691a95893dddac9db7f9021cd1800212332126fbcc209224ee6e07cba93558"
+        },
+        {
+          "path": "backend/app/rag/rag_service.py",
+          "sha256": "5f15c3662c3cd17895e80404dc60121f86a54136dbc2a2f04865f47a11557c80"
+        },
+        {
+          "path": "backend/app/rag/retriever.py",
+          "sha256": "ae058dbd0ca568277749a2296ac631ce86a1b6213503f5940c2ee2114cdd327d"
+        },
+        {
+          "path": "backend/app/rag/verify_rag.py",
+          "sha256": "13cdf9bacced0444a3b84f04970af6c959052fabfe606eb016d4a26b7b4a41eb"
+        },
+        {
+          "path": "backend/app/schemas/__init__.py",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "backend/app/schemas/prediction.py",
+          "sha256": "10703ac1f6d955553122b70714cadd6849062c7358c9503e9557773256854c57"
+        },
+        {
+          "path": "backend/app/services/__init__.py",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "backend/app/services/history_db.py",
+          "sha256": "034b24ed1f50e384778c7d0faba64093b8b9775bd207049d63eab1e05840db4e"
+        },
+        {
+          "path": "backend/app/services/prediction_service.py",
+          "sha256": "37cf79812fba511bbbbbbbaf35a7c54edd0a490eacfc385dab37f609d9373821"
+        },
+        {
+          "path": "data/embedding_cache/models--Qdrant--bge-small-en-v1.5-onnx-Q/files_metadata.json",
+          "sha256": "b7c49dae21a6abb256580b264f6bfe250f28674ebf98209014d25cf4dcab8f92"
+        },
+        {
+          "path": "data/embedding_cache/models--Qdrant--bge-small-en-v1.5-onnx-Q/refs/main",
+          "sha256": "5821be71e4de7a1e0abd47d130583a7c38ec6ed676fdf8d0d532a168edb60438"
+        },
+        {
+          "path": "data/embedding_cache/models--Qdrant--bge-small-en-v1.5-onnx-Q/snapshots/aa8f8b060edb00e03bfdd08813a2949946c8ba55/config.json",
+          "sha256": "13582bcf2effc85b7bf3d3f5532e686bc1c9ce86bb009d10f0ec33cbe92299dd"
+        },
+        {
+          "path": "data/embedding_cache/models--Qdrant--bge-small-en-v1.5-onnx-Q/snapshots/aa8f8b060edb00e03bfdd08813a2949946c8ba55/model_optimized.onnx",
+          "sha256": "51f1bd0addd6e859e42c2c8021a5e5461385bb676a649f4b269aa445449f2431"
+        },
+        {
+          "path": "data/embedding_cache/models--Qdrant--bge-small-en-v1.5-onnx-Q/snapshots/aa8f8b060edb00e03bfdd08813a2949946c8ba55/special_tokens_map.json",
+          "sha256": "5d5b662e421ea9fac075174bb0688ee0d9431699900b90662acd44b2a350503a"
+        },
+        {
+          "path": "data/embedding_cache/models--Qdrant--bge-small-en-v1.5-onnx-Q/snapshots/aa8f8b060edb00e03bfdd08813a2949946c8ba55/tokenizer.json",
+          "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+        },
+        {
+          "path": "data/embedding_cache/models--Qdrant--bge-small-en-v1.5-onnx-Q/snapshots/aa8f8b060edb00e03bfdd08813a2949946c8ba55/tokenizer_config.json",
+          "sha256": "0b29c7bfc889e53b36d9dd3e686dd4300f6525110eaa98c76a5dafceb2029f53"
+        },
+        {
+          "path": "data/embedding_cache/models--Qdrant--bge-small-en-v1.5-onnx-Q/trees/aa8f8b060edb00e03bfdd08813a2949946c8ba55.json",
+          "sha256": "b36745b192ad9da9788cb4505f6eb753786ee077609b52283ba92e3aedc7f4ed"
+        },
+        {
+          "path": "data/vector_store/collection/churnguard_knowledge/storage.sqlite",
+          "sha256": "427a887ed85d90b0f16866d8add1915c8ea0c4e2d7e5805837d8da24a0db85cd"
+        },
+        {
+          "path": "data/vector_store/meta.json",
+          "sha256": "ecb4992417b5eefae45f90b4840a61a87b35ade0e33d3d72dd29385d1a3647bc"
+        },
+        {
+          "path": "documents/chunks/knowledge_chunks.json",
+          "sha256": "5cc3a0f6828a3dd31262f3503199727dd037302e5a63eb7784402a7f174681d5"
+        },
+        {
+          "path": "models/churn_model.joblib",
+          "sha256": "1f60c9d0b379c6efeffd05d8f70f6d6278926948c7998d1baab07f78d2bd79f6"
+        },
+        {
+          "path": "models/feature_schema.json",
+          "sha256": "62784452b4bcddd87082598e07c5a094f85453661a744db77c2c55a3c07dccba"
+        },
+        {
+          "path": "models/model_manifest.json",
+          "sha256": "7057754b7498888e031803c35ca595bd55b2c58d07f5aac861fc5f66c79f84f0"
+        },
+        {
+          "path": "models/model_metadata.json",
+          "sha256": "890584d6fa182b229a306e68ab5094afce0b9b5845becd250b97af99d4c7519e"
+        },
+        {
+          "path": "src/__init__.py",
+          "sha256": "c04dfd60deda6dd2ab06a9d3dac930dc84e51a1598268fc44321cc8410aaf734"
+        },
+        {
+          "path": "src/feature_engineering.py",
+          "sha256": "007250fa59881516250c93d043bdf404ba9eb4fcc8746765782eff525fa995c8"
+        }
+      ]
+    },
+    "frontend": {
+      "dockerfile": "Dockerfile.frontend",
+      "dockerfile_sha256": "c1439faa02186ec6126d51cb6aa15bca6974f1e74d860180bc50e991cf8e18c5",
+      "requirements": "frontend/requirements.txt",
+      "requirements_sha256": "434c5f810d73337864087de0319d6ff148e6d02902087d5b7414fcd8b236a19c",
+      "resources": [
+        {
+          "path": "frontend/.streamlit/config.toml",
+          "sha256": "1da4a64955e43996203d56d12b0abfe18ca9f8b8062f0aefb94c448a43591c4f"
+        },
+        {
+          "path": "frontend/app.py",
+          "sha256": "aca2061e5da9ec03d52c85db55cebc5079fef38227f9fa8db795ea4d2543aa79"
+        },
+        {
+          "path": "frontend/cg_api.py",
+          "sha256": "c8687963a8cb17f7f29edd51e6b6c24f0532e95b1478467cf5884012ab46ed8e"
+        },
+        {
+          "path": "frontend/example.json",
+          "sha256": "23ad08e5730e66a7277a1081568630666f131aee003908c41a3d347d14c53084"
+        },
+        {
+          "path": "frontend/explain.py",
+          "sha256": "5c39e8a618648060514479bac99df5cb20c7d72aa1972a622d2be2a628b7fbe7"
+        },
+        {
+          "path": "frontend/knowledge.py",
+          "sha256": "2e1b0f69b84f84f1e276ff623455ce397d25e4efffaf0bc4c3def437edadb08c"
+        },
+        {
+          "path": "frontend/retention_ui.py",
+          "sha256": "220d8c586561604c78c3e0218c7d7c74e21fe79fa1f96ff7eb44b3341e60c682"
+        },
+        {
+          "path": "frontend/scoring.py",
+          "sha256": "f4ec637089f229029824a1b17bd39bb9dcaf767eb22728f63d986cd61a54e437"
+        },
+        {
+          "path": "frontend/style.css",
+          "sha256": "f119b1d8c4b92fe1b19a2143c90abe8b54f7e2e7edc79e2971cedf7172b72f1b"
+        }
+      ]
+    }
+  }
+}

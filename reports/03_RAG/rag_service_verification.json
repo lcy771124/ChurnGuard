@@ -1,0 +1,90 @@
+[
+  {
+    "case": "R01",
+    "question": "What are the alternatives to cancelling my internet service?",
+    "expected_path": true,
+    "status": "answered",
+    "answer": "Instead of canceling, you can move your internet service to a new address, change to a different service plan, temporarily suspend the service, or transfer billing responsibility to another party.",
+    "citations": [
+      {
+        "chunk_id": "DOC08_CH02",
+        "title": "Cancel Your Internet or U-verse TV Service",
+        "section": "Alternatives to cancelling AT&T Internet",
+        "source_url": "https://www.att.com/support/article/my-account/KM1009500/"
+      }
+    ],
+    "confidence": "high",
+    "top_score": 0.7967889815783108,
+    "retrieved_ids": [
+      "DOC08_CH02",
+      "DOC08_CH03",
+      "DOC08_CH04"
+    ],
+    "retrieval_ms": 11.804,
+    "llm_called": true,
+    "model": "openai/gpt-oss-120b",
+    "fallback_used": false,
+    "usage": {
+      "prompt_tokens": 1118,
+      "completion_tokens": 172,
+      "total_tokens": 1290
+    },
+    "generation_ms": 828.44,
+    "error_code": null,
+    "total_ms": 840.4
+  },
+  {
+    "case": "R02",
+    "question": "What exact retention discount is customer [CUSTOMER_ID] eligible to receive?",
+    "expected_path": true,
+    "status": "insufficient_knowledge",
+    "answer": "The available knowledge base does not contain sufficient information to answer this question. Please contact the relevant service provider for further assistance.",
+    "citations": [],
+    "confidence": "medium",
+    "top_score": 0.690717597218789,
+    "retrieved_ids": [
+      "DOC02_CH03",
+      "DOC02_CH01",
+      "DOC05_CH02"
+    ],
+    "retrieval_ms": 14.666,
+    "llm_called": true,
+    "model": "openai/gpt-oss-120b",
+    "fallback_used": false,
+    "usage": {
+      "prompt_tokens": 1191,
+      "completion_tokens": 162,
+      "total_tokens": 1353
+    },
+    "generation_ms": 700.93,
+    "error_code": null,
+    "total_ms": 715.77
+  },
+  {
+    "case": "R03",
+    "question": "How can I apply for a mortgage in Malaysia?",
+    "expected_path": true,
+    "status": "insufficient_knowledge",
+    "answer": "The available knowledge base does not contain sufficient information to answer this question. Please contact the relevant service provider for further assistance.",
+    "citations": [],
+    "confidence": "low",
+    "top_score": 0.5866133620013386,
+    "retrieved_ids": [
+      "DOC01_CH01",
+      "DOC02_CH01",
+      "DOC02_CH03"
+    ],
+    "retrieval_ms": 8.719,
+    "llm_called": false,
+    "model": null,
+    "fallback_used": null,
+    "usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "generation_ms": null,
+    "error_code": null,
+    "total_ms": 8.78
+  }
+]

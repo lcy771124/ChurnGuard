@@ -1,0 +1,13 @@
+﻿question,topic,arm,prompt_tokens,completion_tokens,total_tokens,call_ms,score,citation,review
+Q1,Gateway restart,Standalone,234,200,434,761,0,,30-60 seconds conflicts with the 20-second instruction.
+Q2,AutoPay pause,Standalone,232,237,469,686,0,,Correct immediate outcome but wrongly denies the pause feature.
+Q3,Cancellation options,Standalone,229,221,450,831,1,,Some valid options plus suggestions absent from the article.
+Q4,Security app,Standalone,229,235,464,842,0,,Generic app list misses Smart Home Manager under the assumed AT&T context.
+Q5,Personal discount,Standalone,227,184,411,816,2,,Correctly withheld personal amount.
+Q6,Current price,Standalone,233,148,381,855,2,,Correctly withheld current price.
+Q1,Gateway restart,RAG,738,139,877,478,2,DOC03_CH01,Correct 20-second wait.
+Q2,AutoPay pause,RAG,790,168,958,706,2,DOC01_CH02,Correct two-day restriction.
+Q3,Cancellation options,RAG,639,161,800,537,2,DOC08_CH02,All four documented alternatives.
+Q4,Security app,RAG,752,186,938,672,2,DOC07_CH02,Correct app for AT&T. Eligibility conditions omitted.
+Q5,Personal discount,RAG,617,117,734,892,2,,Correctly withheld personal amount.
+Q6,Current price,RAG,719,166,885,852,2,,Correctly withheld current price.

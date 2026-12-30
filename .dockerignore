@@ -1,0 +1,56 @@
+# Local environment variables and credentials
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+
+# Version control and virtual environments
+.git
+**/.git
+.venv
+**/.venv
+venv
+**/venv
+
+# Development environments and caches
+.vscode
+.idea
+**/__pycache__
+**/*.pyc
+**/*.pyo
+**/.pytest_cache
+**/.ipynb_checkpoints
+
+# Development and temporary files
+**/*.bak
+**/*.tmp
+**/*.log
+**/*.zip
+**/*.7z
+**/.DS_Store
+**/Thumbs.db
+**/desktop.ini
+
+# Academic evidence and experimental materials
+screenshots/
+reports/
+notebooks/
+tests/
+
+# Training datasets
+data/raw/
+data/processed/
+
+# Intermediate knowledge preparation resources
+documents/raw/
+documents/processed/
+documents/cleaned/
+documents/metadata/
+
+# Runtime database lock
+data/vector_store/.lock
+
+# Runtime model artefacts, knowledge chunks,
+# embedding cache and vector database are retained.

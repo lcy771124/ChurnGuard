@@ -1,0 +1,25 @@
+{
+    "project": "ChurnGuard",
+    "created_at_utc": "2026-12-19T07:46:52.144988+00:00",
+    "collection_name": "churnguard_knowledge",
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "embedding_dimension": 384,
+    "distance_metric": "Cosine",
+    "document_count": 9,
+    "chunk_count": 27,
+    "stored_vectors": 27,
+    "document_ids": [
+        "DOC01",
+        "DOC02",
+        "DOC03",
+        "DOC04",
+        "DOC05",
+        "DOC06",
+        "DOC07",
+        "DOC08",
+        "DOC09"
+    ],
+    "chunk_file_sha256": "5cc3a0f6828a3dd31262f3503199727dd037302e5a63eb7784402a7f174681d5",
+    "embedding_generation_seconds": 1.3476,
+    "total_execution_seconds": 2.3551
+}

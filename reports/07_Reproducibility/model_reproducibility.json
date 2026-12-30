@@ -1,0 +1,47 @@
+{
+  "project": "ChurnGuard",
+  "validation_type": "Independent model reproduction",
+  "timestamp_utc": "2026-12-21T02:07:37.758872+00:00",
+  "model_name": "XGBoost",
+  "original_sha256": "1f60c9d0b379c6efeffd05d8f70f6d6278926948c7998d1baab07f78d2bd79f6",
+  "reproduced_sha256": "1f60c9d0b379c6efeffd05d8f70f6d6278926948c7998d1baab07f78d2bd79f6",
+  "dataset_size": 7043,
+  "training_size": 5634,
+  "test_size": 1409,
+  "decision_threshold": 0.34,
+  "prediction_agreement": 1.0,
+  "different_classifications": 0,
+  "maximum_probability_difference": 0.0,
+  "mean_probability_difference": 0.0,
+  "original_metrics": {
+    "accuracy": 0.7778566359119943,
+    "precision": 0.5618661257606491,
+    "recall": 0.7406417112299465,
+    "f1": 0.6389850057670127,
+    "f2": 0.6963298139768728,
+    "roc_auc": 0.8482148854271617,
+    "average_precision": 0.6611534334592294
+  },
+  "reproduced_metrics": {
+    "accuracy": 0.7778566359119943,
+    "precision": 0.5618661257606491,
+    "recall": 0.7406417112299465,
+    "f1": 0.6389850057670127,
+    "f2": 0.6963298139768728,
+    "roc_auc": 0.8482148854271617,
+    "average_precision": 0.6611534334592294
+  },
+  "confusion_matrix": [
+    [
+      819,
+      216
+    ],
+    [
+      97,
+      277
+    ]
+  ],
+  "metrics_verified": true,
+  "confusion_matrix_verified": true,
+  "passed": true
+}

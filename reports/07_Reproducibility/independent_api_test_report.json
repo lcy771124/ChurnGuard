@@ -1,0 +1,88 @@
+{
+    "project": "ChurnGuard",
+    "test_type": "API Integration Testing",
+    "timestamp_utc": "2026-12-21T02:58:55.026513+00:00",
+    "base_url": "http://127.0.0.1:8002",
+    "total_tests": 15,
+    "passed": 15,
+    "failed": 0,
+    "errors": 0,
+    "success_rate": 100.0,
+    "test_results": [
+        {
+            "test": "test_01_api_root",
+            "description": "API root availability.",
+            "status": "Passed"
+        },
+        {
+            "test": "test_02_health_check",
+            "description": "API health and model availability.",
+            "status": "Passed"
+        },
+        {
+            "test": "test_03_model_configuration",
+            "description": "Verify the deployed model configuration.",
+            "status": "Passed"
+        },
+        {
+            "test": "test_04_high_risk_prediction",
+            "description": "Verify higher-risk prediction against Notebook results.",
+            "status": "Passed"
+        },
+        {
+            "test": "test_05_low_risk_prediction",
+            "description": "Verify lower-risk prediction against Notebook results.",
+            "status": "Passed"
+        },
+        {
+            "test": "test_06_missing_required_field",
+            "description": "Reject missing required fields.",
+            "status": "Passed"
+        },
+        {
+            "test": "test_07_negative_monthly_charges",
+            "description": "Reject negative monthly charges.",
+            "status": "Passed"
+        },
+        {
+            "test": "test_08_negative_tenure",
+            "description": "Reject negative customer tenure.",
+            "status": "Passed"
+        },
+        {
+            "test": "test_09_invalid_contract",
+            "description": "Reject unsupported contract categories.",
+            "status": "Passed"
+        },
+        {
+            "test": "test_10_invalid_senior_citizen",
+            "description": "Reject invalid binary indicator values.",
+            "status": "Passed"
+        },
+        {
+            "test": "test_11_inconsistent_internet_services",
+            "description": "Reject inconsistent internet service attributes.",
+            "status": "Passed"
+        },
+        {
+            "test": "test_12_inconsistent_phone_services",
+            "description": "Reject inconsistent phone service attributes.",
+            "status": "Passed"
+        },
+        {
+            "test": "test_13_unexpected_input_field",
+            "description": "Reject unexpected input variables.",
+            "status": "Passed"
+        },
+        {
+            "test": "test_14_shap_reconstruction",
+            "description": "Verify SHAP additivity for both customer profiles.",
+            "status": "Passed"
+        },
+        {
+            "test": "test_15_prediction_reproducibility",
+            "description": "Verify repeated prediction consistency.",
+            "status": "Passed"
+        }
+    ]
+}

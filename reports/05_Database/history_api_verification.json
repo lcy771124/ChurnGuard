@@ -1,0 +1,29 @@
+{
+  "checks": {
+    "Missing key rejected": true,
+    "Invalid key rejected": true,
+    "Summary counts": true,
+    "Prediction statistics": true,
+    "QA statistics": true,
+    "predictions newest first and pagination": true,
+    "qa_history newest first and pagination": true,
+    "agent_history newest first and pagination": true,
+    "retention_reports newest first and pagination": true,
+    "Invalid limits rejected": true,
+    "Unknown collection rejected": true,
+    "Counts unchanged": true
+  },
+  "passed": true,
+  "summary": {
+    "counts": {
+      "predictions": 2,
+      "qa_history": 2,
+      "agent_history": 1,
+      "retention_reports": 1
+    },
+    "predicted_churn_count": 2,
+    "predicted_churn_fraction": 1.0,
+    "insufficient_knowledge_count": 1,
+    "qa_with_llm_count": 1
+  }
+}

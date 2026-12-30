@@ -1,0 +1,149 @@
+{
+  "utc": "2026-12-19T10:10:47.197305+00:00",
+  "passed": 6,
+  "planned": 6,
+  "results": [
+    {
+      "test": "Health",
+      "passed": true,
+      "http": 200,
+      "response": {
+        "status": "healthy",
+        "service": "ChurnGuard API",
+        "model_loaded": true,
+        "model_name": "XGBoost",
+        "model_version": "1.0.0",
+        "decision_threshold": 0.34,
+        "raw_input_features": 19,
+        "engineered_features": 24,
+        "transformed_features": 50,
+        "integrity_verified": true,
+        "rag_ready": true,
+        "knowledge_chunks": 27
+      }
+    },
+    {
+      "test": "Blank",
+      "passed": true,
+      "http": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "string_too_short",
+            "loc": [
+              "body",
+              "question"
+            ],
+            "msg": "String should have at least 1 character",
+            "input": " ",
+            "ctx": {
+              "min_length": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "test": "Too long",
+      "passed": true,
+      "http": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "string_too_long",
+            "loc": [
+              "body",
+              "question"
+            ],
+            "msg": "String should have at most 1000 characters",
+            "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "ctx": {
+              "max_length": 1000
+            }
+          }
+        ]
+      }
+    },
+    {
+      "test": "Extra field",
+      "passed": true,
+      "http": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "extra_forbidden",
+            "loc": [
+              "body",
+              "extra"
+            ],
+            "msg": "Extra inputs are not permitted",
+            "input": 1
+          }
+        ]
+      }
+    },
+    {
+      "test": "Local rejection",
+      "passed": true,
+      "http": 200,
+      "response": {
+        "status": "insufficient_knowledge",
+        "answer": "The available knowledge base does not contain sufficient information to answer this question. Please contact the relevant service provider for further assistance.",
+        "citations": [],
+        "confidence": "low",
+        "top_score": 0.5866133620013385,
+        "retrieved_ids": [
+          "DOC01_CH01",
+          "DOC02_CH01",
+          "DOC02_CH03"
+        ],
+        "retrieval_ms": 25.588,
+        "llm_called": false,
+        "model": null,
+        "fallback_used": null,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "generation_ms": null,
+        "total_ms": 26.8
+      }
+    },
+    {
+      "test": "Grounded answer",
+      "passed": true,
+      "http": 200,
+      "response": {
+        "status": "answered",
+        "answer": "Instead of canceling, you can move your internet service to a new address, change to a different service plan, temporarily suspend the service, or transfer billing responsibility to another party.",
+        "citations": [
+          {
+            "chunk_id": "DOC08_CH02",
+            "title": "Cancel Your Internet or U-verse TV Service",
+            "section": "Alternatives to cancelling AT&T Internet",
+            "source_url": "https://www.att.com/support/article/my-account/KM1009500/"
+          }
+        ],
+        "confidence": "high",
+        "top_score": 0.7967889815783108,
+        "retrieved_ids": [
+          "DOC08_CH02",
+          "DOC08_CH03",
+          "DOC08_CH04"
+        ],
+        "retrieval_ms": 8.077,
+        "llm_called": true,
+        "model": "openai/gpt-oss-120b",
+        "fallback_used": false,
+        "usage": {
+          "prompt_tokens": 1118,
+          "completion_tokens": 150,
+          "total_tokens": 1268
+        },
+        "generation_ms": 722.36,
+        "total_ms": 730.57
+      }
+    }
+  ]
+}
